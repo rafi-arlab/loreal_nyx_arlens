@@ -1,0 +1,80 @@
+- !<AssetImportMetadata/fea8b089-51ea-8042-f8a0-f9efb8dc53d1>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> bb78a690-6257-4b3d-b73d-3137afef7364
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> bb78a690-6257-4b3d-b73d-3137afef7364
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> e00a5048-937d-4f9b-968d-9fc3d539d440
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/e00a5048-937d-4f9b-968d-9fc3d539d440>
+  SvgIcon: |
+    <?xml version="1.0" encoding="utf-8"?>
+    <!-- Generator: Adobe Illustrator 26.4.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+    <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+    	 viewBox="0 0 802 802" style="enable-background:new 0 0 802 802;" xml:space="preserve">
+    <style type="text/css">
+    	.st0{fill:#FFFFFF;}
+    </style>
+    <path class="st0" d="M662,0H140C62.7,0,0,62.7,0,140v522c0,77.3,62.7,140,140,140h522c77.3,0,140-62.7,140-140V140
+    	C802,62.7,739.3,0,662,0z M253.4,593.7c-34.2-30.9-56.6-73.8-60-121.6c-4.7,1.4-9.7,2.2-14.9,2.2c-27.5,0-49.8-21.6-49.8-48.3
+    	c0-26.7,22.3-48.3,49.8-48.3c5.3,0,10.3,0.8,15.1,2.3c4.4-98.5,34.6-223,198-222.5c163.3,0.5,192.3,123.8,196.5,222.1
+    	c4.4-1.2,9-1.9,13.8-1.9c27.5,0,49.8,21.6,49.8,48.3c0,26.7-22.3,48.3-49.8,48.3c-4.7,0-9.3-0.7-13.6-1.8
+    	c-3.4,45.9-24.3,87.3-56.3,117.8C450.6,671.7,330.9,671.2,253.4,593.7z"/>
+    </svg>
+
+  SetupScript:
+    code: ""
+  Description: "The Facial Features Segmentation Custom Component creates a segmentation texture that can be applied to a Camera's Mask Texture input to show or hide certain elements of a user's face."
+  VersionMajor: 2
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 0005f1da-fe4c-9dfb-0000-0000000d03cd
+  ExportUid: 63ef203c-9a27-4a21-9768-e76588c01114
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    backgr: false
+    beard: false
+    brows: false
+    ears: false
+    eyes: false
+    faceCropTexture0: true
+    faceCropTexture1: true
+    faceIndex: true
+    face_skin: false
+    invertMask: false
+    lips: false
+    material: true
+    model: true
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - faceCropTexture0: !<reference.Texture> f6d2090a-9ec7-41ca-bd7c-c2326bb57eed
+      faceCropTexture1: !<reference.Texture> 67568f65-3d6e-4182-b6fd-37eb48f403e8
+      faceIndex: 0
+      model: !<reference.MLAsset> 076e4e38-d361-4215-bd81-30697fe6a673
+      material: !<reference.Material> bc962a3d-4190-48a7-bc41-cafa6972f1c5
+      backgr: false
+      beard: false
+      brows: false
+      ears: false
+      eyes: false
+      face_skin: true
+      lips: false
+      invertMask: false
+  ScriptTypes:
+    -
+      {}

@@ -1,22 +1,199 @@
 CollapsedEntities:
   type: stringset
   value:
-    size: 37
+    size: 265
     values:
       - ""
+      - BW.png
+      - Base.png
+      - Box.mesh
+      - Butterfly Pack.lspkg
+      - Butterfly Pack.lspkg/Animation
+      - Butterfly Pack.lspkg/Animation/Armature.animationLayer
+      - Butterfly Pack.lspkg/Animation/Butterfly_Left_Jnt 2.animationLayer
+      - Butterfly Pack.lspkg/Animation/Butterfly_Left_Jnt.animationLayer
+      - Butterfly Pack.lspkg/Animation/Butterfly_Right_Jnt 2.animationLayer
+      - Butterfly Pack.lspkg/Animation/Butterfly_Right_Jnt.animationLayer
+      - Butterfly Pack.lspkg/Animation/Scene 2.animationMixerLayer
+      - Butterfly Pack.lspkg/Animation/Scene.animationMixerLayer
+      - Butterfly Pack.lspkg/Butterfly__PLACE_IN_SCENE.prefab
+      - Butterfly Pack.lspkg/Materials
+      - Butterfly Pack.lspkg/Materials/body 2.mat
+      - Butterfly Pack.lspkg/Materials/body.mat
+      - Butterfly Pack.lspkg/Materials/wings 2.mat
+      - Butterfly Pack.lspkg/Materials/wings.mat
+      - Butterfly Pack.lspkg/Meshes
+      - Butterfly Pack.lspkg/Meshes/butterfly_body 2.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_body.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_body_2 2.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_body_2.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_wings 2.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_wings.mesh
+      - Butterfly Pack.lspkg/Shaders
+      - Butterfly Pack.lspkg/Shaders/body.ss_graph
+      - Butterfly Pack.lspkg/Textures
+      - Butterfly Pack.lspkg/Textures/body_base.jpg
+      - Butterfly Pack.lspkg/Textures/body_nrm.jpg
+      - Butterfly Pack.lspkg/Textures/body_params.jpg
+      - Butterfly Pack.lspkg/Textures/wing_params.jpg
+      - Butterfly Pack.lspkg/Textures/wings_base 2.png
+      - Butterfly Pack.lspkg/Textures/wings_base.png
+      - Butterfly Pack.lspkg/Textures/wings_nrm 2.png
+      - Butterfly Pack.lspkg/Textures/wings_nrm.png
+      - Butterfly Pack.lspkg/package.native
+      - Color Correction.mat
       - Envmaps
       - Envmaps/Echopark_DEFAULT.hdr
       - Envmaps/Echopark_DEFAULT.hdr/Diffuse
       - Envmaps/Echopark_DEFAULT.hdr/Specular
+      - Facial Features Segmentation.lsc
+      - Facial Features Segmentation.lsc/Device Camera Texture.deviceCameraTexture
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Materials
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Materials/FaceMat.mat
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Materials/FaceMat.ss_graph
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Other Resources
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Other Resources/Face Crop Texture 1.faceCropTexture
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Other Resources/Face Crop Texture 2.faceCropTexture
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Other Resources/LENSCORE_SEGMENTATION_FACEPARSING.remoteMLAsset
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Scripts
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Scripts/DestructionHelper.js
+      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Scripts/Facial Features Segmentation.js
+      - Facial Features Segmentation.lsc/package.native
+      - Head.mesh
       - Hints
       - Hints/Hint_Tap_No_Dot.lensanim
       - Hints/Hint_Tap_No_Dot.lensanim/Hint_Tap_No_Dot
       - Hints/Hint_Tap_No_Dot.lensanim/LPD_87_Hint_TAP_out_v01.png
       - Hints/hint_tap_animation.mat
+      - Image 10.mat
+      - Image 11.mat
+      - Image 12.mat
+      - Image 13.mat
+      - Image 2.mat
+      - Image 3.mat
+      - Image 4.mat
+      - Image 5.mat
+      - Image 6.mat
+      - Image 7.mat
+      - Image 8.mat
+      - Image 9.mat
+      - Image Carousel.lsc
+      - Image Carousel.lsc/Materials
+      - Image Carousel.lsc/Materials/CarouselBackground.mat
+      - Image Carousel.lsc/Materials/CarouselItem.mat
+      - Image Carousel.lsc/Materials/CarouselRing.mat
+      - Image Carousel.lsc/Scripts
+      - Image Carousel.lsc/Scripts/DestructionHelper_100.js
+      - Image Carousel.lsc/Scripts/EventModule_101.js
+      - Image Carousel.lsc/Scripts/Image Carousel.js
+      - Image Carousel.lsc/Shaders
+      - Image Carousel.lsc/Shaders/CarouselBackground.ss_graph
+      - Image Carousel.lsc/Shaders/CarouselItem.ss_graph
+      - Image Carousel.lsc/Shaders/CarouselRing.ss_graph
+      - Image Carousel.lsc/Text Texture.textTexture
+      - Image Carousel.lsc/Textures
+      - Image Carousel.lsc/Textures/lock.png
+      - Image Carousel.lsc/Textures/ring.png
+      - Image Carousel.lsc/package.native
+      - Image.mat
+      - Image.png
+      - MaterialParams.png
+      - Materials
       - Materials/3d_hints_render.mat
       - Materials/logo.mat
+      - Materials/restart_button.mat
+      - NYX Make_Em Wonder 2D Assets
+      - NYX Make_Em Wonder 2D Assets/Background
+      - NYX Make_Em Wonder 2D Assets/Background/Background.png
+      - NYX Make_Em Wonder 2D Assets/Background/Bottom Gradient.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Butterfly Outline.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Butterfly Outline.png~
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Butterfly To Color.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 10.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 11.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 12.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 13.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 14.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 15.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 16.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 17.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 18.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 19.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 20.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 21.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 22.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 23.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 24.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 25.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 26.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 27.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 28.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 3.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 4.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 5.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 6.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 7.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 8.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 9.png
+      - NYX Make_Em Wonder 2D Assets/Hints
+      - NYX Make_Em Wonder 2D Assets/Hints/Swipe Hint.png
+      - NYX Make_Em Wonder 2D Assets/Hints/Tap Hint.png
+      - NYX Make_Em Wonder 2D Assets/Lens Icons
+      - NYX Make_Em Wonder 2D Assets/Lens Icons/Mask group-1.png
+      - NYX Make_Em Wonder 2D Assets/Lens Icons/Mask group.png
+      - NYX Make_Em Wonder 2D Assets/Logo
+      - NYX Make_Em Wonder 2D Assets/Logo/NYX Logo.png
+      - NYX Make_Em Wonder 2D Assets/NYX Make_Em Wonder Text
+      - NYX Make_Em Wonder 2D Assets/NYX Make_Em Wonder Text/Make_Em Fill.png
+      - NYX Make_Em Wonder 2D Assets/NYX Make_Em Wonder Text/Make_Em Outline.png
+      - NYX Make_Em Wonder 2D Assets/NYX Make_Em Wonder Text/Soft Matte Suitable Foundation.png
+      - NYX Make_Em Wonder 2D Assets/NYX Make_Em Wonder Text/Wonder Fill.png
+      - NYX Make_Em Wonder 2D Assets/NYX Make_Em Wonder Text/Wonder Outline.png
+      - NYX Make_Em Wonder 2D Assets/NYX Stickers
+      - NYX Make_Em Wonder 2D Assets/NYX Stickers/Make_Em Fill.png
+      - NYX Make_Em Wonder 2D Assets/NYX Stickers/Make_Em Outline.png
+      - NYX Make_Em Wonder 2D Assets/NYX Stickers/Soft Matte Suitable Foundation.png
+      - NYX Make_Em Wonder 2D Assets/NYX Stickers/Wonder Fill.png
+      - NYX Make_Em Wonder 2D Assets/NYX Stickers/Wonder Outline.png
+      - NYX Make_Em Wonder 2D Assets/Product Droplet (1).png
+      - NYX Make_Em Wonder 2D Assets/Products
+      - NYX Make_Em Wonder 2D Assets/Products/02 Fair Porcelain.png
+      - NYX Make_Em Wonder 2D Assets/Products/05 Fair Ivory.png
+      - NYX Make_Em Wonder 2D Assets/Products/09 Light Nude.png
+      - NYX Make_Em Wonder 2D Assets/Products/11 Classic Ivory.png
+      - NYX Make_Em Wonder 2D Assets/Products/13-Light Sand.png
+      - NYX Make_Em Wonder 2D Assets/Products/14 True Beige.png
+      - NYX Make_Em Wonder 2D Assets/Products/15-Buff.png
+      - NYX Make_Em Wonder 2D Assets/Products/16 Natural Beige.png
+      - NYX Make_Em Wonder 2D Assets/Products/17 Medium Olive.png
+      - NYX Make_Em Wonder 2D Assets/Products/19 Warm Beige.png
+      - NYX Make_Em Wonder 2D Assets/Products/20 Classic Tan.png
+      - NYX Make_Em Wonder 2D Assets/Products/23 Golden Caramel.png
+      - NYX Make_Em Wonder 2D Assets/Products/24 Golden.png
+      - NYX Make_Em Wonder 2D Assets/Products/27 True Caramel.png
+      - NYX Make_Em Wonder 2D Assets/Products/29 Warm Pecan.png
+      - NYX Make_Em Wonder 2D Assets/Products/30 Light Nutmeg.png
+      - NYX Make_Em Wonder 2D Assets/Products/32-Cappuccino.png
+      - NYX Make_Em Wonder 2D Assets/Products/34 Mahogany.png
+      - NYX Make_Em Wonder 2D Assets/Products/35-Soft Mocha.png
+      - NYX Make_Em Wonder 2D Assets/Products/39 Cocoa.png
+      - NYX Make_Em Wonder 2D Assets/Products/41 Warm Walnut.png
+      - NYX Make_Em Wonder 2D Assets/Products/43-Deep Ebony.png
+      - NYX Make_Em Wonder 2D Assets/Products/45 Rich Cocoa.png
+      - NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range.png
+      - Normal.png
+      - Occluder.mat
+      - PBR.mat
       - Passes
       - Passes/flat.ss_graph
+      - Refraction Material.lspkg
+      - Refraction Material.lspkg/Refraction.mat
+      - Refraction Material.lspkg/Refraction.ss_graph
+      - Refraction Material.lspkg/Screen Texture.screenTexture
+      - Refraction Material.lspkg/package.native
       - Render Targets
       - Render Targets/Device Camera Texture.deviceCameraTexture
       - Render Targets/Live Only 2D Render Target.renderTarget
@@ -28,16 +205,67 @@ CollapsedEntities:
       - Scripts/Scene Controllers
       - Scripts/Scene Controllers/RestartController.js
       - Scripts/Scene Controllers/SelfieWorldController.js
+      - Scripts/Scripts.code-workspace
       - Scripts/TweenManager
       - Scripts/TweenManager/CustomTweenManager.js
       - Scripts/TweenManager/Tween.js
       - Scripts/TweenManager/TweenManager.js
+      - Scripts/Tweens.js
       - Scripts/Util
       - Scripts/Util/AudioManager.js
       - Scripts/Util/HintsManager.js
+      - Scripts/Util/UIElementAnimator.js
       - Scripts/Util/Versioning Manager.js
+      - Scripts/carouselcontroller.js
+      - Scripts/main.js
+      - Segmentation Texture.segmentationTexture
       - Textures
       - Textures/Device Camera Texture.deviceCameraTexture
       - Textures/UI
       - Textures/UI/ui-reset-button.png
+      - Textures/butterflyrev.png
+      - Textures/product.png
+      - Textures/shade1.png
+      - Textures/shade1.png~
+      - Textures/shade2.png
+      - Textures/shade2.png~
+      - Textures/shade3.png
+      - Textures/shade4.png
+      - Textures/text1.png
+      - Textures/text2.png
+      - Textures/text3.png
+      - butterfly.renderTarget
+      - color_correction.ss_graph
+      - eyes.renderTarget
+      - occluder.ss_graph
+      - pbr.ss_graph
+      - product.renderTarget
+      - reveal-image.ss_graph
+      - tiles
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_00_00.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_00_01.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_00_02.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_00_03.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_00_04.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_00_05.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_00_06.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_00_07.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_00_08.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_01_00.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_01_01.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_01_02.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_01_03.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_01_04.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_01_05.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_01_06.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_01_07.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_01_08.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_00.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_01.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_02.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_03.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_04.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_05.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_06.png
+      - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_07.png
   options: 4

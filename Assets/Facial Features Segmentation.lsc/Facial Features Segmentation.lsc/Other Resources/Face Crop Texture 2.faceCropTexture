@@ -1,0 +1,7 @@
+- !<FaceCropTexture/f6d2090a-9ec7-41ca-bd7c-c2326bb57eed>
+  PackagePath: ""
+  InputTexture: !<reference> 686bf872-9725-4d84-b5a8-1a652f0f85ac
+  Scale: {x: 1.200000, y: 1.200000}
+  FaceIndex: 0
+  FaceCenterMouthWeight: 0.100000
+  TrackingScope: !<reference> 00000000-0000-0000-0000-000000000000

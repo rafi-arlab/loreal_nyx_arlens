@@ -1,0 +1,46 @@
+- !<AssetImportMetadata/00eb53b7-87f5-4d81-846c-9b62558f3bd6>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> 8a08d537-fb81-47bf-8285-f1e85124afb0
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> 8a08d537-fb81-47bf-8285-f1e85124afb0
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> e2af86de-3241-4d83-a5bf-13e351ce1eeb
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/e2af86de-3241-4d83-a5bf-13e351ce1eeb>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 9e298324-d464-4ba2-b7a9-9bed20feb45e
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    butterflymat: false
+    carousel: false
+    image: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - carousel: !<reference.ScriptComponent> 00000000-0000-0000-0000-000000000000
+      image: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      butterflymat: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}

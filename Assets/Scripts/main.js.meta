@@ -1,0 +1,101 @@
+- !<AssetImportMetadata/adb43492-3b16-4f98-9d7a-e541822e22c4>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> 857e57bc-0750-40bd-8991-55808c697a4d
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> 857e57bc-0750-40bd-8991-55808c697a4d
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> 34d8d16c-385d-4fba-a049-7487a15ee647
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/34d8d16c-385d-4fba-a049-7487a15ee647>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: ed38c387-59c4-4655-8ebf-a0aadcff0989
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    blurAmount: false
+    blurMaterial: false
+    blurPropertyName: false
+    carousel: false
+    carouselOffscreenX: false
+    carouselSlideDuration: false
+    carouseldelay: false
+    compressBackZ: false
+    compressDuration: false
+    compressScale: false
+    holdDuration: false
+    launchDuration: false
+    launchUpY: false
+    mirrorTarget: false
+    parkDelay: false
+    parkDuration: false
+    parkOffsetX: false
+    parkOffsetY: false
+    product: false
+    rotationDeg: false
+    slideDistance: false
+    slideDuration: false
+    slideTarget: false
+    staggerDelay: false
+    tapTarget: false
+    texts: false
+    textsSlideOutDelay: false
+    wiggleAmplitude: false
+    wiggleCycles: false
+    wiggleDuration: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - texts: !<reference.ScreenTransform[]>
+        []
+      rotationDeg: !<float> 8.000000
+      slideDistance: 0.800000
+      slideDuration: 1.500000
+      staggerDelay: 0.500000
+      carouseldelay: 0.500000
+      tapTarget: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
+      textsSlideOutDelay: !<float> 0.000000
+      carousel: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
+      carouselSlideDuration: 0.800000
+      carouselOffscreenX: -2.500000
+      product: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      mirrorTarget: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
+      wiggleAmplitude: !<float> 15.000000
+      wiggleCycles: !<float> 3.000000
+      wiggleDuration: 0.450000
+      compressScale: 0.850000
+      compressBackZ: -0.300000
+      compressDuration: 0.180000
+      holdDuration: 0.120000
+      launchUpY: 0.300000
+      launchDuration: 0.300000
+      slideTarget: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
+      parkOffsetX: !<float> 0.000000
+      parkOffsetY: !<float> 0.000000
+      parkDelay: 0.100000
+      parkDuration: 0.600000
+      blurMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      blurPropertyName: blurAmount
+      blurAmount: 0.500000
+  ScriptTypes:
+    -
+      {}

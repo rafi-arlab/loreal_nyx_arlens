@@ -1,0 +1,16 @@
+- !<AssetImportMetadata/6b500d22-137c-bf35-f176-6976135bf01c>
+  ImportedAssetIds:
+    Texture: !<reference> 67568f65-3d6e-4182-b6fd-37eb48f403e8
+  ImporterName: FaceCropTextureImporter
+  PrimaryAsset: !<reference> 67568f65-3d6e-4182-b6fd-37eb48f403e8
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    {}
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000

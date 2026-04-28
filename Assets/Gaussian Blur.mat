@@ -1,0 +1,46 @@
+- !<Material/5acd76fd-4971-41bf-978e-77011c2a61e6>
+  PackagePath: ""
+  PassesInfo:
+    - !<own> 3777a255-a466-4124-a68f-b7e61b170673
+- !<PassInfo/3777a255-a466-4124-a68f-b7e61b170673>
+  CachedProperties:
+    []
+  DepthWrite: false
+  DepthTest: false
+  DepthFunction: LessEqual
+  TwoSided: false
+  ColorMask: {x: true, y: true, z: true, w: true}
+  CullMode: Back
+  PolygonOffset: {x: 0.000000, y: 0.000000}
+  FrustumCulling: Auto
+  FrustumCullPad: 0.000000
+  InstanceCount: 1
+  Defines:
+    []
+  BlendMode: Disabled
+  Properties:
+    PreviewEnabled:
+      typeIdx: 0
+      value: 0
+    blurFactor:
+      typeIdx: 1
+      value: 4.000000
+    samples:
+      typeIdx: 1
+      value: 1.000000
+    screenTexture:
+      typeIdx: 9
+      value:
+        id: 5fb66008-8b7a-46ad-993d-bc02a71ddb18
+        sampler:
+          filteringMode: Trilinear
+          wrapModeU: ClampToEdge
+          wrapModeV: ClampToEdge
+          wrapModeW: ClampToEdge
+          borderColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+          mipmaps: true
+        type: Texture2D
+    stretch:
+      typeIdx: 1
+      value: 1.000000
+  Pass: !<reference> 8ed95ab0-28f6-435a-8cb1-e856436058cd
