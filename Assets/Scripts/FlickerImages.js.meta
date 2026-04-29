@@ -1,0 +1,61 @@
+- !<AssetImportMetadata/b2e1811a-cebc-496c-9a6e-2667b545876e>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> 2ef40d41-85ba-4e5e-a042-f3b6126eb586
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> 2ef40d41-85ba-4e5e-a042-f3b6126eb586
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> 2752aed8-0423-42d2-a896-0aa27a0ed33c
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/2752aed8-0423-42d2-a896-0aa27a0ed33c>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: ba64dc04-951c-41a7-be29-e6e3a04522a7
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cyclesMax: false
+    cyclesMin: false
+    entries: false
+    intervalMax: false
+    intervalMin: false
+    invisibleAlpha: false
+    toggleStepMax: false
+    toggleStepMin: false
+    useChildImage: false
+    visibleAlpha: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - entries:
+        []
+      visibleAlpha: !<float> 1.000000
+      invisibleAlpha: !<float> 0.000000
+      intervalMin: !<float> 2.000000
+      intervalMax: !<float> 5.000000
+      cyclesMin: 2
+      cyclesMax: 3
+      toggleStepMin: 0.040000
+      toggleStepMax: 0.090000
+      useChildImage: true
+  ScriptTypes:
+    -
+      {}

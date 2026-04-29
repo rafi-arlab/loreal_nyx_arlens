@@ -1,0 +1,574 @@
+- !<ObjectPrefab/609f16ad-9d07-4dba-8ae8-40b4238f7208>
+  PackagePath: ""
+  objects:
+    - !<own> 10785b34-618a-461d-8203-9afa746962d9
+  LazyLoading: false
+  RetainAssets: true
+- !<SceneObject/00d6c55f-6de6-432f-a6d9-0e504dee7400>
+  PrefabRemaps:
+    []
+  Name: Butterfly 2 Parent
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 380.761139, y: 128.431519, z: 327.934113}
+    Rotation: {x: 69.162178, y: 72.266792, z: 146.836319}
+    Scale: {x: 27.685955, y: 27.685955, z: 27.685949}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 49179fb3-9a67-49c2-8bfc-b337877b97ca
+  Components:
+    []
+- !<SceneObject/04ecf060-09a9-438b-a29b-0dfd2153d38d>
+  PrefabRemaps:
+    []
+  Name: Retopo_Curve.001
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 381.045868, y: 128.559097, z: 326.196808}
+    Rotation: {x: 69.162140, y: 72.266808, z: 146.836304}
+    Scale: {x: 1331.840332, y: 1331.840454, z: 1331.840576}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> fc931444-9efe-4f27-b96d-95e536575204
+- !<SceneObject/10785b34-618a-461d-8203-9afa746962d9>
+  PrefabRemaps:
+    - 00d6c55f-6de6-432f-a6d9-0e504dee7400: 00d6c55f-6de6-432f-5926-f1afb2118bff
+    - 04ecf060-09a9-438b-a29b-0dfd2153d38d: 04ecf060-09a9-438b-5d64-f202deac2c72
+    - 10785b34-618a-461d-8203-9afa746962d9: 10785b34-618a-461d-7dfc-65058b969d26
+    - 1cdb83a0-a4b5-48e6-9439-da810f6f5b41: 1cdb83a0-a4b5-48e6-6bc6-257ef090a4be
+    - 200c0c85-d36f-4711-ae19-ae4692b44fb3: 200c0c85-d36f-4711-51e6-51b96d4bb04c
+    - 22023e5d-f36e-4f3d-bb2c-821e9f838176: 22023e5d-f36e-4f3d-44d3-7de1607c7e89
+    - 3729bf71-a01a-4aa9-a33f-bdab7be44e4b: 3729bf71-a01a-4aa9-5cc0-4254841bb1b4
+    - 49179fb3-9a67-49c2-8bfc-b337877b97ca: 49179fb3-9a67-49c2-7403-4cc878846835
+    - 4b3c2f6b-50bd-44c0-92c2-9ed027493a29: 4b3c2f6b-50bd-44c0-6d3d-612fd8b6c5d6
+    - 5d0d2a79-6e12-4b87-a84f-886534fb78e2: 5d0d2a79-6e12-4b87-57b0-779acb04871d
+    - 5d1148ad-e176-45a5-82aa-8b98fd06fcc6: 5d1148ad-e176-45a5-7d55-746702f90339
+    - 6013eaf6-acae-4368-8f71-aba381f9768c: 6013eaf6-acae-4368-708e-545c7e068973
+    - 65041021-26b8-44de-a0fd-3db74ca9675f: 65041021-26b8-44de-5f02-c248b35698a0
+    - 6ac38ae3-6e41-4f2f-be95-e1cd6d3666ae: 6ac38ae3-6e41-4f2f-416a-1e3292c99951
+    - 729c98a7-59fb-4a98-931e-137d4ddc5ad3: 729c98a7-59fb-4a98-6ce1-ec82b223a52c
+    - 78f2be8f-4b49-4c5a-8633-958e45efccb4: 78f2be8f-4b49-4c5a-79cc-6a71ba10334b
+    - 796cbc05-8ea8-40c3-a15f-684c973a3382: 796cbc05-8ea8-40c3-5ea0-97b368c5cc7d
+    - 7c0bf867-2e88-4a9b-a5c5-b27b952fd56b: 7c0bf867-2e88-4a9b-5a3a-4d846ad02a94
+    - 805b6f31-ceb4-497a-b27c-cd9dfe77e513: 805b6f31-ceb4-497a-4d83-326201881aec
+    - 80d0ded2-91b0-4f77-92d7-99cb5a4434a9: 80d0ded2-91b0-4f77-6d28-6634a5bbcb56
+    - 81fe16a4-8dad-43c2-bf90-c574e24a2715: 81fe16a4-8dad-43c2-406f-3a8b1db5d8ea
+    - 88c3cd25-1b72-4fff-a94e-96fd665ec47b: 88c3cd25-1b72-4fff-56b1-690299a13b84
+    - 940d48bd-46c6-4d0e-bd23-f007fc85c0e8: 940d48bd-46c6-4d0e-42dc-0ff8037a3f17
+    - 9b8cd9bb-5e1c-464c-855b-a682c19d63e1: 9b8cd9bb-5e1c-464c-7aa4-597d3e629c1e
+    - 9fc33392-9754-4ef9-8d73-f5f81be794ec: 9fc33392-9754-4ef9-728c-0a07e4186b13
+    - a7971755-1493-4a77-ba76-00a49cab22c5: a7971755-1493-4a77-4589-ff5b6354dd3a
+    - ad829727-53a3-4302-a5c0-c37bee9abd89: ad829727-53a3-4302-5a3f-3c8411654276
+    - b47d7d6f-688b-4181-aeab-47ced8528d6a: b47d7d6f-688b-4181-5154-b83127ad7295
+    - bd4391ee-bb7b-4c4f-bfa0-a75cb4f8537d: bd4391ee-bb7b-4c4f-405f-58a34b07ac82
+    - de17b3e2-83a9-414d-859b-555adff6b5da: de17b3e2-83a9-414d-7a64-aaa520094a25
+    - e92312e9-2e40-4116-a9bf-bb8770701d81: e92312e9-2e40-4116-5640-44788f8fe27e
+    - f1dcdb0b-7366-4c9f-bd37-1a4777f1edb5: f1dcdb0b-7366-4c9f-42c8-e5b8880e124a
+    - fc931444-9efe-4f27-b96d-95e536575204: fc931444-9efe-4f27-4692-6a1ac9a8adfb
+  Name: Object 0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> de17b3e2-83a9-414d-859b-555adff6b5da
+    - !<own> 4b3c2f6b-50bd-44c0-92c2-9ed027493a29
+  Components:
+    []
+- !<SceneObject/1cdb83a0-a4b5-48e6-9439-da810f6f5b41>
+  PrefabRemaps:
+    []
+  Name: topwing2_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.000000, y: 0.650125, z: -0.000000}
+    Rotation: {x: 14.107493, y: -0.000012, z: -17.864487}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/200c0c85-d36f-4711-ae19-ae4692b44fb3>
+  PrefabRemaps:
+    []
+  Name: Botwing1_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.215360, y: 0.663100, z: 0.000000}
+    Rotation: {x: 30.829771, y: -36.173187, z: 129.691376}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> bd4391ee-bb7b-4c4f-bfa0-a75cb4f8537d
+  Components:
+    []
+- !<SceneObject/22023e5d-f36e-4f3d-bb2c-821e9f838176>
+  PrefabRemaps:
+    []
+  Name: Bone
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 81fe16a4-8dad-43c2-bf90-c574e24a2715
+    - !<own> e92312e9-2e40-4116-a9bf-bb8770701d81
+    - !<own> f1dcdb0b-7366-4c9f-bd37-1a4777f1edb5
+    - !<own> ad829727-53a3-4302-a5c0-c37bee9abd89
+  Components:
+    []
+- !<SceneObject/3729bf71-a01a-4aa9-a33f-bdab7be44e4b>
+  PrefabRemaps:
+    []
+  Name: Bone
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 7c0bf867-2e88-4a9b-a5c5-b27b952fd56b
+    - !<own> 78f2be8f-4b49-4c5a-8633-958e45efccb4
+    - !<own> 5d0d2a79-6e12-4b87-a84f-886534fb78e2
+    - !<own> 200c0c85-d36f-4711-ae19-ae4692b44fb3
+  Components:
+    []
+- !<SceneObject/49179fb3-9a67-49c2-8bfc-b337877b97ca>
+  PrefabRemaps:
+    []
+  Name: Armature.001
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.057913, y: -0.910060, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 2.073532, y: 2.073532, z: 2.073532}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 3729bf71-a01a-4aa9-a33f-bdab7be44e4b
+  Components:
+    []
+- !<SceneObject/4b3c2f6b-50bd-44c0-92c2-9ed027493a29>
+  PrefabRemaps:
+    []
+  Name: Butterfly2
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 00d6c55f-6de6-432f-a6d9-0e504dee7400
+    - !<own> 04ecf060-09a9-438b-a29b-0dfd2153d38d
+  Components:
+    - !<own> 6ac38ae3-6e41-4f2f-be95-e1cd6d3666ae
+    - !<own> 729c98a7-59fb-4a98-931e-137d4ddc5ad3
+- !<SceneObject/5d0d2a79-6e12-4b87-a84f-886534fb78e2>
+  PrefabRemaps:
+    []
+  Name: topwing1_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.215360, y: 0.663100, z: 0.000000}
+    Rotation: {x: 47.535954, y: 12.990306, z: 78.375351}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 1cdb83a0-a4b5-48e6-9439-da810f6f5b41
+  Components:
+    []
+- !<SceneObject/5d1148ad-e176-45a5-82aa-8b98fd06fcc6>
+  PrefabRemaps:
+    []
+  Name: Armature
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.057915, y: -0.910059, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 2.073532, y: 2.073532, z: 2.073532}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 22023e5d-f36e-4f3d-bb2c-821e9f838176
+  Components:
+    []
+- !<SceneObject/6013eaf6-acae-4368-8f71-aba381f9768c>
+  PrefabRemaps:
+    []
+  Name: Butterfly 1 Parent
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -86.827942, y: 28.968027, z: 523.967957}
+    Rotation: {x: -41.039452, y: -52.368767, z: -6.262101}
+    Scale: {x: 3.173473, y: 3.173474, z: 3.173474}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5d1148ad-e176-45a5-82aa-8b98fd06fcc6
+  Components:
+    []
+- !<SceneObject/65041021-26b8-44de-a0fd-3db74ca9675f>
+  PrefabRemaps:
+    []
+  Name: Botwing2_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.000000, y: 0.590426, z: 0.000000}
+    Rotation: {x: 13.359769, y: 0.000000, z: -12.239719}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<Skin/6ac38ae3-6e41-4f2f-be95-e1cd6d3666ae>
+  PrefabRemaps:
+    []
+  Name: component_2
+  Enabled: true
+  skinBones:
+    Armature.001: !<reference> 49179fb3-9a67-49c2-8bfc-b337877b97ca
+    Bone: !<reference> 3729bf71-a01a-4aa9-a33f-bdab7be44e4b
+    Botwing1_L: !<reference> 200c0c85-d36f-4711-ae19-ae4692b44fb3
+    Botwing1_R: !<reference> 78f2be8f-4b49-4c5a-8633-958e45efccb4
+    Botwing2_L: !<reference> bd4391ee-bb7b-4c4f-bfa0-a75cb4f8537d
+    Botwing2_R: !<reference> 80d0ded2-91b0-4f77-92d7-99cb5a4434a9
+    Butterfly 2 Parent: !<reference> 00d6c55f-6de6-432f-a6d9-0e504dee7400
+    Butterfly2: !<reference> 4b3c2f6b-50bd-44c0-92c2-9ed027493a29
+    Retopo_Curve.001: !<reference> 04ecf060-09a9-438b-a29b-0dfd2153d38d
+    topwing1_L: !<reference> 5d0d2a79-6e12-4b87-a84f-886534fb78e2
+    topwing1_R: !<reference> 7c0bf867-2e88-4a9b-a5c5-b27b952fd56b
+    topwing2_L: !<reference> 1cdb83a0-a4b5-48e6-9439-da810f6f5b41
+    topwing2_R: !<reference> 88c3cd25-1b72-4fff-a94e-96fd665ec47b
+- !<AnimationPlayer/729c98a7-59fb-4a98-931e-137d4ddc5ad3>
+  PrefabRemaps:
+    []
+  Name: component_3
+  Enabled: true
+  Autoplay: true
+  ClipRangeType: Frames
+  AnimationClips:
+    - !<AnimationClip>
+      AnimationAsset: !<reference> a5ad5a0d-9625-4bf7-aa3d-af6eecce26fc
+      Name: Scene
+      Weight: 1.000000
+      PlaybackSpeed: 1.000000
+      Begin: 0.000000
+      End: 350.000000
+      Offset: 0.000000
+      Reversed: false
+      Disabled: false
+      BlendMode: Default
+      ScaleMode: Multiply
+      PlaybackMode: Loop
+- !<SceneObject/78f2be8f-4b49-4c5a-8633-958e45efccb4>
+  PrefabRemaps:
+    []
+  Name: Botwing1_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.215360, y: 0.663100, z: 0.000000}
+    Rotation: {x: 30.829767, y: 36.173176, z: -129.691376}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 80d0ded2-91b0-4f77-92d7-99cb5a4434a9
+  Components:
+    []
+- !<SceneObject/796cbc05-8ea8-40c3-a15f-684c973a3382>
+  PrefabRemaps:
+    []
+  Name: topwing2_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.650125, z: -0.000000}
+    Rotation: {x: 14.107495, y: 0.000010, z: 17.864483}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/7c0bf867-2e88-4a9b-a5c5-b27b952fd56b>
+  PrefabRemaps:
+    []
+  Name: topwing1_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.215360, y: 0.663100, z: 0.000000}
+    Rotation: {x: 47.535954, y: -12.990305, z: -78.375336}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 88c3cd25-1b72-4fff-a94e-96fd665ec47b
+  Components:
+    []
+- !<SceneObject/805b6f31-ceb4-497a-b27c-cd9dfe77e513>
+  PrefabRemaps:
+    []
+  Name: Botwing2_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.000000, y: 0.590426, z: 0.000000}
+    Rotation: {x: 13.359776, y: -0.000000, z: 12.239723}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/80d0ded2-91b0-4f77-92d7-99cb5a4434a9>
+  PrefabRemaps:
+    []
+  Name: Botwing2_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.000000, y: 0.590426, z: 0.000000}
+    Rotation: {x: 13.359769, y: 0.000000, z: -12.239719}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/81fe16a4-8dad-43c2-bf90-c574e24a2715>
+  PrefabRemaps:
+    []
+  Name: topwing1_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.215360, y: 0.663100, z: 0.000000}
+    Rotation: {x: 47.535954, y: -12.990305, z: -78.375336}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 796cbc05-8ea8-40c3-a15f-684c973a3382
+  Components:
+    []
+- !<SceneObject/88c3cd25-1b72-4fff-a94e-96fd665ec47b>
+  PrefabRemaps:
+    []
+  Name: topwing2_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.650125, z: -0.000000}
+    Rotation: {x: 14.107495, y: 0.000010, z: 17.864483}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/940d48bd-46c6-4d0e-bd23-f007fc85c0e8>
+  PrefabRemaps:
+    []
+  Name: topwing2_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.000000, y: 0.650125, z: -0.000000}
+    Rotation: {x: 14.107493, y: -0.000012, z: -17.864487}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<RenderMeshVisual/9b8cd9bb-5e1c-464c-855b-a682c19d63e1>
+  PrefabRemaps:
+    []
+  Name: component_0
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 10c208f1-dd77-41a4-a952-564fcff45f4b
+  Mesh: !<reference> 9e1b6ab1-c161-489e-b60c-998447c6df97
+  Skin: !<reference> b47d7d6f-688b-4181-aeab-47ced8528d6a
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<AnimationPlayer/9fc33392-9754-4ef9-8d73-f5f81be794ec>
+  PrefabRemaps:
+    []
+  Name: component_3
+  Enabled: true
+  Autoplay: true
+  ClipRangeType: Frames
+  AnimationClips:
+    - !<AnimationClip>
+      AnimationAsset: !<reference> e7bbad13-e2d5-4031-afc0-adafc2b776c7
+      Name: Scene
+      Weight: 1.000000
+      PlaybackSpeed: 1.000000
+      Begin: 0.000000
+      End: 350.000000
+      Offset: 0.000000
+      Reversed: false
+      Disabled: false
+      BlendMode: Default
+      ScaleMode: Multiply
+      PlaybackMode: Loop
+- !<SceneObject/a7971755-1493-4a77-ba76-00a49cab22c5>
+  PrefabRemaps:
+    []
+  Name: Retopo_Curve
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -47.954628, y: 98.339859, z: 512.622620}
+    Rotation: {x: -50.820923, y: -52.281162, z: -5.991176}
+    Scale: {x: 20.975523, y: 20.975525, z: 20.975521}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 9b8cd9bb-5e1c-464c-855b-a682c19d63e1
+- !<SceneObject/ad829727-53a3-4302-a5c0-c37bee9abd89>
+  PrefabRemaps:
+    []
+  Name: Botwing1_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.215360, y: 0.663100, z: 0.000000}
+    Rotation: {x: 30.829777, y: -36.173187, z: 129.691376}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 805b6f31-ceb4-497a-b27c-cd9dfe77e513
+  Components:
+    []
+- !<Skin/b47d7d6f-688b-4181-aeab-47ced8528d6a>
+  PrefabRemaps:
+    []
+  Name: component_2
+  Enabled: true
+  skinBones:
+    Armature: !<reference> 5d1148ad-e176-45a5-82aa-8b98fd06fcc6
+    Bone: !<reference> 22023e5d-f36e-4f3d-bb2c-821e9f838176
+    Botwing1_L: !<reference> ad829727-53a3-4302-a5c0-c37bee9abd89
+    Botwing1_R: !<reference> e92312e9-2e40-4116-a9bf-bb8770701d81
+    Botwing2_L: !<reference> 805b6f31-ceb4-497a-b27c-cd9dfe77e513
+    Botwing2_R: !<reference> 65041021-26b8-44de-a0fd-3db74ca9675f
+    Butterfly 1 Parent: !<reference> 6013eaf6-acae-4368-8f71-aba381f9768c
+    Butterfly1: !<reference> de17b3e2-83a9-414d-859b-555adff6b5da
+    Retopo_Curve: !<reference> a7971755-1493-4a77-ba76-00a49cab22c5
+    topwing1_L: !<reference> f1dcdb0b-7366-4c9f-bd37-1a4777f1edb5
+    topwing1_R: !<reference> 81fe16a4-8dad-43c2-bf90-c574e24a2715
+    topwing2_L: !<reference> 940d48bd-46c6-4d0e-bd23-f007fc85c0e8
+    topwing2_R: !<reference> 796cbc05-8ea8-40c3-a15f-684c973a3382
+- !<SceneObject/bd4391ee-bb7b-4c4f-bfa0-a75cb4f8537d>
+  PrefabRemaps:
+    []
+  Name: Botwing2_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.590426, z: 0.000000}
+    Rotation: {x: 13.359773, y: -0.000000, z: 12.239718}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/de17b3e2-83a9-414d-859b-555adff6b5da>
+  PrefabRemaps:
+    []
+  Name: Butterfly1
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6013eaf6-acae-4368-8f71-aba381f9768c
+    - !<own> a7971755-1493-4a77-ba76-00a49cab22c5
+  Components:
+    - !<own> b47d7d6f-688b-4181-aeab-47ced8528d6a
+    - !<own> 9fc33392-9754-4ef9-8d73-f5f81be794ec
+- !<SceneObject/e92312e9-2e40-4116-a9bf-bb8770701d81>
+  PrefabRemaps:
+    []
+  Name: Botwing1_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.215360, y: 0.663100, z: 0.000000}
+    Rotation: {x: 30.829767, y: 36.173176, z: -129.691376}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 65041021-26b8-44de-a0fd-3db74ca9675f
+  Components:
+    []
+- !<SceneObject/f1dcdb0b-7366-4c9f-bd37-1a4777f1edb5>
+  PrefabRemaps:
+    []
+  Name: topwing1_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.215360, y: 0.663100, z: 0.000000}
+    Rotation: {x: 47.535954, y: 12.990306, z: 78.375351}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 940d48bd-46c6-4d0e-bd23-f007fc85c0e8
+  Components:
+    []
+- !<RenderMeshVisual/fc931444-9efe-4f27-b96d-95e536575204>
+  PrefabRemaps:
+    []
+  Name: component_0
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 10c208f1-dd77-41a4-a952-564fcff45f4b
+  Mesh: !<reference> 194b337d-0b0e-45a9-9ae1-2cc399d26062
+  Skin: !<reference> 6ac38ae3-6e41-4f2f-be95-e1cd6d3666ae
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

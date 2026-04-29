@@ -13,7 +13,7 @@
   TAAColorClamping: true
   TAAVelocityDilation: true
   TAADebugConsts: {x: 0.000000, y: 0.000000, z: 0.000000, w: 0.000000}
-  ClearColorOption: BackgroundTexture
+  ClearColorOption: CustomColor
   ClearColor: {x: 0.000000, y: 0.000000, z: 0.000000, w: 0.000000}
-  InputTexture: !<reference> 00000000-0000-0000-0000-000000000000
+  InputTexture: !<reference> d38987be-d7c5-4ca2-8558-960af701a407
   DepthBuffer: Auto

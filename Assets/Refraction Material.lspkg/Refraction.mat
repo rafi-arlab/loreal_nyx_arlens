@@ -120,7 +120,7 @@
     background:
       typeIdx: 9
       value:
-        id: f75d0e6d-2f06-4356-ae8f-2bb1d1b8a838
+        id: 4bd17791-36f5-44e5-a8cf-07ed753c1545
         sampler:
           filteringMode: Trilinear
           wrapModeU: MirroredRepeat

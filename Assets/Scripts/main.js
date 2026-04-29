@@ -4,11 +4,16 @@
 //@input float slideDuration = 1.5 {"label":"Slide Duration"}
 //@input float staggerDelay = 0.5 {"label":"Stagger Delay"}
 //@input float carouseldelay = 0.5 {"label":"Carousel Slide Delay", "hint":"Delay after texts finish sliding out before sliding carousel in"}
+//@input int introHintId = 0 {"label":"Intro Hint ID", "hint":"Hint to show via global.ShowHint after the texts finish sliding in"}
+//@input int carouselHintId = 1 {"label":"Carousel Hint ID", "hint":"Hint to show after the carousel finishes sliding in (hidden when user makes a selection)"}
 //@ui {"widget":"separator"}
 //@ui {"widget":"label", "label":"Tap → reset texts → reveal carousel"}
 //@input Component.InteractionComponent tapTarget {"label":"Tap Target"}
 //@input float textsSlideOutDelay = 0 {"label":"Texts Slide Out Delay", "hint":"Delay after tap before texts begin sliding back"}
 //@input Component.ScreenTransform carousel {"label":"Carousel Transform"}
+//@input Component.ScriptComponent carouselScript {"label":"Carousel Script", "hint":"The Image Carousel script — used to toggle interaction during slide-in"}
+//@input Component.ScriptComponent carouselControllerScript {"label":"Carousel Controller", "hint":"The carouselcontroller.js script — activated when slide-in completes so selections start applying"}
+//@input int carouselDefaultIndex = 7 {"label":"Default Selected Index", "hint":"Which item to select when the carousel finishes sliding in. -1 to skip and use whatever the carousel was on (typically 0)."}
 //@input float carouselSlideDuration = 0.8 {"label":"Carousel Slide Duration"}
 //@input float carouselOffscreenX = -2.5 {"label":"Carousel Offscreen X", "hint":"Where the carousel sits before sliding in. -2.5 is well off the left edge."}
 
@@ -27,12 +32,36 @@
 //@input float launchDuration = 0.3 {"label":"Launch Duration"}
 
 //@ui {"widget":"separator"}
+//@ui {"widget":"label", "label":"Projectile Prefabs (shoot out of the bottle on launch)"}
+//@input Asset.ObjectPrefab projectilePrefab {"label":"Projectile Prefab"}
+//@input SceneObject projectileSpawnParent {"label":"Spawn Parent", "hint":"Empty SceneObject placed at the bottle's mouth — prefabs spawn here"}
+//@input float projectileOffsetX = 0 {"label":"Spawn Offset X", "hint":"Nudge spawn point — useful for centering on the bottle tip"}
+//@input float projectileOffsetY = 0 {"label":"Spawn Offset Y"}
+//@input int projectileCount = 10 {"label":"Spawn Count"}
+//@input float projectileSpread = 90 {"label":"Spread Angle (°)", "hint":"Outer cone width. Each prefab fires somewhere between MinAngle and ±this/2."}
+//@input float projectileMinAngle = 20 {"label":"Min Angle (°)", "hint":"Center-excluded cone — no prefab fires within this angle of straight up. Creates the left/right split."}
+//@input float projectileShootDistance = 0.5 {"label":"Shoot Distance (avg)"}
+//@input float projectileDistanceVariation = 0.4 {"label":"Distance Variation (0-1)", "hint":"Random distance per prefab. 0.4 = 60%–140% of avg, gives the arc-like spread."}
+//@input float projectileShootDuration = 0.35 {"label":"Shoot Duration"}
+//@input float projectileEndScale = 1.0 {"label":"End Scale"}
+//@input float projectileFadeDelay = 0.2 {"label":"Fade Delay", "hint":"How long the prefab holds visible after parking"}
+//@input float projectileFadeDuration = 0.5 {"label":"Fade Duration"}
+//@input float projectileScaleVariation = 0.3 {"label":"Scale Variation (0-1)"}
+//@input float projectileSpawnStagger = 0.03 {"label":"Spawn Stagger (s)"}
+
+//@ui {"widget":"separator"}
 //@ui {"widget":"label", "label":"Optional Slide-Out (after launch, on a target ScreenTransform)"}
 //@input Component.ScreenTransform slideTarget {"label":"Slide Target", "hint":"Which ScreenTransform to slide. Leave empty to skip."}
 //@input float parkOffsetX = 0 {"label":"Slide X Amount"}
 //@input float parkOffsetY = 0 {"label":"Slide Y Amount"}
 //@input float parkDelay = 0.1 {"label":"Slide Delay", "hint":"Pause between launch end and slide start"}
 //@input float parkDuration = 0.6 {"label":"Slide Duration"}
+
+//@ui {"widget":"separator"}
+//@ui {"widget":"label", "label":"Helper Image (fades in after bottle slides out)"}
+//@input Component.Image helperImage {"label":"Helper Image"}
+//@input float helperFadeInDelay = 0.1 {"label":"Fade In Delay", "hint":"Pause after the bottle slide finishes before this image starts fading in"}
+//@input float helperFadeInDuration = 0.5 {"label":"Fade In Duration"}
 
 //@ui {"widget":"separator"}
 //@ui {"widget":"label", "label":"Optional zoom blur (during wiggle)"}
@@ -57,25 +86,47 @@ script.createEvent("OnStartEvent").bind(() => {
         originalPositions.push({ x: c.x, y: c.y })
     })
 
-    // Capture the carousel's rest position then park it offscreen-left
+    // Hide the helper image at start — it'll fade in after the bottle slides out
+    if (script.helperImage) {
+        const c = script.helperImage.mainPass.baseColor
+        script.helperImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, 0)
+    }
+
+    // Capture the carousel's rest position, park it offscreen-left, and disable its SceneObject.
+    // Disabling the SceneObject is the most reliable way to kill all interactions while it's
+    // hidden — disableInteraction() alone may leave the InteractionComponent area still capturing taps.
     if (script.carousel) {
         const c = script.carousel.anchors.getCenter()
         carouselRestX = c.x
         carouselRestY = c.y
         script.carousel.anchors.setCenter(new vec2(script.carouselOffscreenX, carouselRestY))
+        script.carousel.getSceneObject().enabled = false
+    }
+    if (script.carouselScript && script.carouselScript.disableInteraction) {
+        script.carouselScript.disableInteraction()
     }
 
     // Initial text slide-in (staggered)
     let delay = 0
     script.texts.forEach((text, i) => {
         const orig = originalPositions[i]
+        const isLast = (i === script.texts.length - 1)
         const tw = new global.CustomTween({
             easing: global.Easings.CubicOut,
             duration: script.slideDuration,
             delay: delay,
             onUpdate: (t) => {
                 text.anchors.setCenter(new vec2(orig.x + t * dx, orig.y + t * dy))
-            }
+            },
+            onComplete: isLast ? () => {
+                if (global.ShowHint) {
+                    global.ShowHint(script.introHintId, 0, () => {
+                        script.tapTarget.enabled = true
+                    })
+                } else {
+                    print("WARNING: global.ShowHint not available — make sure HintsManager is loaded")
+                }
+            } : undefined
         })
         tw.start()
         slideInTweens.push(tw)
@@ -90,7 +141,7 @@ script.createEvent("OnStartEvent").bind(() => {
 function onTap() {
     if (tapped) return
     tapped = true
-
+    global.HideHint(script.introHintId)
     // Cannon animation on the product (charge → recoil → launch)
     fireCannon()
 
@@ -127,9 +178,40 @@ function onTap() {
             easing: global.Easings.CubicOut,
             duration: script.carouselSlideDuration,
             delay: script.textsSlideOutDelay + script.slideDuration + script.carouseldelay,
+            onStart: () => {
+                // Enable the SceneObject right when the slide-in begins so it becomes visible
+                script.carousel.getSceneObject().enabled = true
+                if (script.carouselDefaultIndex >= 0 && script.carouselScript && script.carouselScript.setSelected) {
+                    script.carouselScript.setSelected(script.carouselDefaultIndex, false)
+                }
+            },
             onUpdate: (t) => {
                 const x = script.carouselOffscreenX + t * (carouselRestX - script.carouselOffscreenX)
                 script.carousel.anchors.setCenter(new vec2(x, carouselRestY))
+            },
+            onComplete: () => {
+                // Slide-in done — enable carousel interaction, snap to default selection, and activate the controller
+                print("Carousel slide-in complete — enabling interaction and activating controller")
+                if (script.carouselScript && script.carouselScript.enableInteraction) {
+                    script.carouselScript.enableInteraction()
+                } else {
+                    print("  ! carouselScript input not assigned — interaction stays whatever it was")
+                }
+                // Snap to the configured default index BEFORE activating, so the controller's
+                // initial apply reads the new selection rather than firing twice.
+
+                if (script.carouselControllerScript && script.carouselControllerScript.activate) {
+                    script.carouselControllerScript.activate()
+                } else {
+                    print("  ! carouselControllerScript input not assigned — selections will NOT apply")
+                }
+                // Show the carousel hint now that the carousel is settled and interactive
+                if (global.ShowHint) {
+                    global.ShowHint(script.carouselHintId, 0)
+                    global.ShowHint(2, 0)
+                } else {
+                    print("  ! global.ShowHint not available — make sure HintsManager is loaded")
+                }
             }
         }).start()
     }
@@ -147,26 +229,34 @@ function fireCannon() {
     const wiggleAmp = script.wiggleAmplitude * Math.PI / 180
     const useBlur = script.blurMaterial && script.blurPropertyName
 
-    // Capture starting state in whichever transform type drives this object
-    let startCenter2D, startScale2D, startPos3D, startRot3D, startScale3D
+    // Capture starting state in whichever transform type drives this object.
+    // We capture rotation too so wiggle can multiply ON TOP of the product's rest rotation
+    // (e.g. -10° on Z) instead of overwriting it.
+    let startCenter2D, startScale2D, startRot2D, startMirrorRot2D, startPos3D, startRot3D, startScale3D
     if (screenTr) {
         const c = screenTr.anchors.getCenter()
         startCenter2D = new vec2(c.x, c.y)
         startScale2D = screenTr.scale
+        startRot2D = screenTr.rotation
     } else {
         startPos3D = tr.getLocalPosition()
         startRot3D = tr.getLocalRotation()
         startScale3D = tr.getLocalScale()
     }
+    if (script.mirrorTarget) {
+        startMirrorRot2D = script.mirrorTarget.rotation
+    }
 
     const setRotation = (angle) => {
+        const wiggleQuat = quat.angleAxis(angle, vec3.forward())
         if (screenTr) {
-            screenTr.rotation = quat.angleAxis(angle, vec3.forward())
+            // Multiply wiggle onto the rest rotation so the product's default tilt is preserved
+            screenTr.rotation = startRot2D.multiply(wiggleQuat)
         } else {
             tr.setLocalRotation(startRot3D.multiply(quat.angleAxis(angle, vec3.up())))
         }
         if (script.mirrorTarget) {
-            script.mirrorTarget.rotation = quat.angleAxis(-angle, vec3.forward())
+            script.mirrorTarget.rotation = startMirrorRot2D.multiply(quat.angleAxis(-angle, vec3.forward()))
         }
     }
     const setScaleAndOffset = (s, recoilAmount, upAmount) => {
@@ -233,6 +323,12 @@ function fireCannon() {
         }
     }).start()
 
+    // Projectile burst — instantiates N prefab copies at spawnParent, each fanning out within
+    // the spread cone, scaling 0 → endScale, bursting fast then snapping to a stop.
+    if (script.projectilePrefab && script.projectileSpawnParent) {
+        shootProjectiles(script.wiggleDuration + script.compressDuration + script.holdDuration)
+    }
+
     // PHASE 4 — optional slide-out on a separate ScreenTransform target.
     // Reads the target's anchor center in onStart so the offset adds to its actual position
     // at that moment, regardless of what the cannon did to the product.
@@ -253,7 +349,173 @@ function fireCannon() {
                     fromX + t * script.parkOffsetX,
                     fromY + t * script.parkOffsetY
                 ))
+            },
+            onComplete: () => {
+                fadeInHelperImage()
             }
         }).start()
+    } else {
+        // No slide-out configured — fade in the helper right after launch ends instead
+        fadeInHelperImage(script.wiggleDuration + script.compressDuration + script.holdDuration + script.launchDuration)
     }
+}
+
+// Fades the helper image from 0 → 1 alpha after the bottle has slid away.
+function fadeInHelperImage(extraDelay) {
+    if (!script.helperImage) return
+    const c = script.helperImage.mainPass.baseColor
+    new global.CustomTween({
+        name: "helperFadeIn",
+        duration: script.helperFadeInDuration,
+        delay: script.helperFadeInDelay + (extraDelay || 0),
+        easing: global.Easings.CubicOut,
+        onUpdate: (t) => {
+            script.helperImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, t)
+        }
+    }).start()
+}
+
+// Public API: fade the helper image out (called by carouselcontroller on first user selection)
+script.fadeOutHelperImage = function () {
+    if (!script.helperImage) return
+    const c = script.helperImage.mainPass.baseColor
+    const startA = c.a
+    new global.CustomTween({
+        name: "helperFadeOut",
+        duration: script.helperFadeInDuration,
+        delay: 0,
+        easing: global.Easings.CubicIn,
+        onUpdate: (t) => {
+            script.helperImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, startA * (1 - t))
+        }
+    }).start()
+}
+
+// Spawns `projectileCount` prefab instances under spawnParent, each fanning out within the
+// spread cone and bursting outward. `delaySec` syncs the burst to the launch phase.
+function shootProjectiles(delaySec) {
+    const halfSpreadRad = (script.projectileSpread * Math.PI / 180) * 0.5
+    const minOffsetRad = (script.projectileMinAngle * Math.PI / 180) * 0.5
+
+    for (let i = 0; i < script.projectileCount; i++) {
+        const instance = script.projectilePrefab.instantiate(script.projectileSpawnParent)
+
+        // Bilateral spread: pick a side, then random angle from minOffset → halfSpread on that side.
+        // Excludes the center cone so no prefab goes straight up.
+        const sign = Math.random() < 0.5 ? -1 : 1
+        const magnitude = minOffsetRad + Math.random() * Math.max(0, halfSpreadRad - minOffsetRad)
+        const angle = sign * magnitude
+        const dirX = Math.sin(angle)
+        const dirY = Math.cos(angle)
+
+        // Per-prefab scale and distance variation
+        const scaleVar = 1 + (Math.random() - 0.5) * 2 * script.projectileScaleVariation
+        const finalScale = script.projectileEndScale * scaleVar
+        const distVar = 1 + (Math.random() - 0.5) * 2 * script.projectileDistanceVariation
+        const finalDistance = script.projectileShootDistance * distVar
+
+        const myDelay = delaySec + i * script.projectileSpawnStagger
+
+        animateProjectile(instance, myDelay, dirX, dirY, finalScale, finalDistance)
+    }
+}
+
+function animateProjectile(proj, delaySec, dirX, dirY, finalScale, finalDistance) {
+    const projScreenTr = proj.getComponent("Component.ScreenTransform")
+    const projTr = proj.getTransform()
+    let baseCenter2D, basePos3D, baseScale3D
+
+    if (projScreenTr) {
+        const c = projScreenTr.anchors.getCenter()
+        baseCenter2D = new vec2(c.x + script.projectileOffsetX, c.y + script.projectileOffsetY)
+    } else {
+        const p = projTr.getLocalPosition()
+        basePos3D = new vec3(p.x + script.projectileOffsetX, p.y + script.projectileOffsetY, p.z)
+        baseScale3D = projTr.getLocalScale()
+    }
+
+    // Clone the visual's material so per-instance fade doesn't affect the shared prefab material.
+    // Captures baseColor RGB so we can rewrite alpha each frame without losing the original tint.
+    const visual = proj.getComponent("Component.Image") || proj.getComponent("Component.MeshVisual")
+    let mat = null, baseR = 1, baseG = 1, baseB = 1
+    if (visual && visual.mainMaterial) {
+        mat = visual.mainMaterial.clone()
+        visual.clearMaterials()
+        visual.addMaterial(mat)
+        if (mat.mainPass && mat.mainPass.baseColor) {
+            baseR = mat.mainPass.baseColor.r
+            baseG = mat.mainPass.baseColor.g
+            baseB = mat.mainPass.baseColor.b
+        }
+    }
+
+    new global.CustomTween({
+        duration: script.projectileShootDuration,
+        delay: delaySec,
+        easing: global.Easings.QuadraticOut,  // bursts fast, decelerates to a stop
+        onStart: () => {
+            if (projScreenTr) {
+                projScreenTr.scale = new vec3(0, 0, 1)
+                projScreenTr.anchors.setCenter(baseCenter2D)
+            } else {
+                projTr.setLocalScale(new vec3(0, 0, 0))
+                projTr.setLocalPosition(basePos3D)
+            }
+        },
+        onUpdate: (t) => {
+            const s = t * finalScale
+            const dist = t * finalDistance
+            if (projScreenTr) {
+                projScreenTr.scale = new vec3(s, s, 1)
+                projScreenTr.anchors.setCenter(new vec2(
+                    baseCenter2D.x + dirX * dist,
+                    baseCenter2D.y + dirY * dist
+                ))
+            } else {
+                projTr.setLocalScale(new vec3(
+                    (baseScale3D.x || 1) * s,
+                    (baseScale3D.y || 1) * s,
+                    (baseScale3D.z || 1) * s
+                ))
+                projTr.setLocalPosition(new vec3(
+                    basePos3D.x + dirX * dist,
+                    basePos3D.y + dirY * dist,
+                    basePos3D.z
+                ))
+            }
+        }
+    }).start()
+
+    // Fade out + scale down to zero, then destroy (with optional hold delay).
+    // Material was cloned per-instance above, so this only affects this prefab.
+    new global.CustomTween({
+        duration: script.projectileFadeDuration,
+        delay: delaySec + script.projectileShootDuration + script.projectileFadeDelay,
+        easing: global.Easings.QuadraticIn,
+        onUpdate: (t) => {
+            const inv = 1 - t
+            if (mat && mat.mainPass) {
+                mat.mainPass.baseColor = new vec4(baseR, baseG, baseB, inv)
+            }
+            // Scale from finalScale → 0 alongside the alpha fade
+            if (projScreenTr) {
+                const s = finalScale * inv
+                projScreenTr.scale = new vec3(s, s, 1)
+            } else {
+                tr_setScaleFinal(projTr, baseScale3D, finalScale * inv)
+            }
+        },
+        onComplete: () => {
+            try { proj.destroy() } catch (e) {}
+        }
+    }).start()
+}
+
+// Helper for 3D scale during fade — handles the case where baseScale3D might have zero components
+function tr_setScaleFinal(projTr, baseScale3D, s) {
+    projTr.setLocalScale(new vec3(
+        (baseScale3D.x || 1) * s,
+        (baseScale3D.y || 1) * s,
+        (baseScale3D.z || 1) * s
+    ))
 }

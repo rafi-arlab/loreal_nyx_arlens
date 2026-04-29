@@ -14,8 +14,8 @@ dock:
             type: section
             current: 0
         sizes:
-          - 643
-          - 290
+          - 548
+          - 385
         type: splitter
         orientation: vertical
       - items:
@@ -26,18 +26,22 @@ dock:
                 Uuid: a14d85d7-9a15-42a6-913e-3f24dea267c2
               - persistentName: Snap.Plugin.AssistantAI.Panel
                 Uuid: df91b2cf-37e1-401c-83fc-3d9f83343e71
+              - persistentName: Snap.Plugin.Gui.Graph.Editor
+                Uuid: 3457c0fc-d0b0-4bdf-8f4a-ac1367e842e8
+              - persistentName: Snap.Plugin.Gui.SceneHierarchyEditor
+                Uuid: 86465959-4809-4a40-8090-5b3f62e79b8f
               - persistentName: Com.Snap.LensBasedEditors
-                Uuid: 98030a7a-858b-4847-82f4-bb004dab6dfc
+                Uuid: 66f881e5-e4bd-49f7-af09-002a85bfb290
             type: section
-            current: 3
+            current: 0
           - items:
               - persistentName: Snap.Plugin.Gui.LoggerPanel
                 Uuid: 81de965d-0c94-4d28-82cf-901740003a1f
             type: section
             current: 0
         sizes:
-          - 568
-          - 365
+          - 500
+          - 433
         type: splitter
         orientation: vertical
       - items:
@@ -51,9 +55,9 @@ dock:
         type: section
         current: 0
     sizes:
-      - 334
-      - 413
-      - 494
-      - 660
+      - 360
+      - 545
+      - 445
+      - 551
     type: splitter
     orientation: horizontal

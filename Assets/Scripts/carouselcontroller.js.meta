@@ -28,7 +28,20 @@
   ScriptInputsHidden:
     butterflymat: false
     carousel: false
+    carouselHintId: false
+    crossfadeRatioProperty: false
+    extraImage: false
+    extraTextures: false
     image: false
+    introScriptStagger: false
+    introScripts: false
+    mainScript: false
+    nextTexProperty: false
+    prevTexProperty: false
+    productCrossfadeDuration: false
+    productNameFadeDuration: false
+    productNameText: false
+    productScalePulse: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -41,6 +54,21 @@
     - carousel: !<reference.ScriptComponent> 00000000-0000-0000-0000-000000000000
       image: !<reference.Image> 00000000-0000-0000-0000-000000000000
       butterflymat: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      extraImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      extraTextures: !<reference.Texture[]>
+        []
+      prevTexProperty: previousTexture
+      nextTexProperty: nextTexture
+      crossfadeRatioProperty: crossfadeRatio
+      productCrossfadeDuration: 0.400000
+      productScalePulse: 0.100000
+      productNameText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      productNameFadeDuration: 0.250000
+      introScripts: !<reference.ScriptComponent[]>
+        []
+      introScriptStagger: 0.150000
+      mainScript: !<reference.ScriptComponent> 00000000-0000-0000-0000-000000000000
+      carouselHintId: 1
   ScriptTypes:
     -
       {}

@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/adbb30c3-7fa3-482a-b021-f96982022d23>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> c8188cc6-9761-4357-9a7b-6585c7a0388a
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> c8188cc6-9761-4357-9a7b-6585c7a0388a
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> 19246043-c579-4a77-a649-e2b379ef0680
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/19246043-c579-4a77-a649-e2b379ef0680>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 374f25db-90eb-4030-876c-1510f262df7c
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    autoStart: false
+    enableMoveX: false
+    enableRotate: false
+    moveAmplitude: false
+    moveDuration: false
+    rotateAmplitude: false
+    rotateDuration: false
+    target: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - target: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
+      enableRotate: false
+      rotateAmplitude: !<float> 10.000000
+      rotateDuration: !<float> 1.000000
+      enableMoveX: false
+      moveAmplitude: 0.050000
+      moveDuration: !<float> 1.000000
+      autoStart: true
+  ScriptTypes:
+    -
+      {}

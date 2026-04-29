@@ -1,0 +1,54 @@
+- !<AssetImportMetadata/c46c52cf-fc60-4afa-b27f-9a7b22a0ff8f>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> c83e6490-32aa-4d02-a5a3-94d9bca636dc
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> c83e6490-32aa-4d02-a5a3-94d9bca636dc
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> 0dc8c5ec-7fd4-4b69-a87a-a525b080b32f
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/0dc8c5ec-7fd4-4b69-a87a-a525b080b32f>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: c897a279-382a-4dc9-8aaa-c943c2c626a2
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    autoStart: false
+    fastForwardFps: false
+    introAnimation: false
+    introDuration: false
+    loopAnimation: false
+    startDelay: false
+    targetImage: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - targetImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      introAnimation: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      loopAnimation: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      introDuration: !<float> 1.000000
+      startDelay: !<float> 0.000000
+      fastForwardFps: !<float> 240.000000
+      autoStart: true
+  ScriptTypes:
+    -
+      {}

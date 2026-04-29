@@ -116,6 +116,7 @@
 
 //@ui {"widget":"group_start", "label":"Look", "showIf": "advanced"}
 //@input float ringMargin = 0.2 {"widget": "slider", "min": 0, "max": 100.0, "step": 0.01, "showIf": "advanced"}
+//@input float ringExpansion = 0.4 {"widget": "slider", "min": 0, "max": 2.0, "step": 0.05, "label": "Ring Expansion", "hint": "How much the ring grows while swiping. 0=no growth, 0.4=140% scale, 1.0=200% scale", "showIf": "advanced"}
 //@input float itemRotation = 0.0 {"widget": "slider", "min": 0, "max": 360, "step": 1, "showIf": "advanced"}
 //@input Asset.Material itemMaterial {"showIf": "advanced"}
 //@input Asset.Material ringMaterial {"showIf": "advanced"}
@@ -139,6 +140,8 @@ const manager = new DestructionHelper(script);
 // Event Module
 const eventModule = require("./EventModule_101");
 script.onSelectionUpdate = new eventModule.EventWrapper();
+script.onSwipeStart = new eventModule.EventWrapper();
+script.onSwipeEnd = new eventModule.EventWrapper();
 
 const NUMITEMS = (script.visibleItems === 3) ? 5 : 11;
 const SIZE_POW = (script.visibleItems === 3) ? 0.4 : 1;
@@ -171,6 +174,7 @@ var lastTouchStartTime = 0;
 var rapidTapStreak = 0;
 var touchStartTime = 0;
 var touchStartTargetAng = 0;
+var swipeStartFired = false;  // tracks whether onSwipeStart has been triggered for the current touch
 var prevRingOpen = 0;  // tracks ring.open from the previous frame to detect the close-completion event
 var touchId = null;
 var currentIndex = -1;
@@ -547,6 +551,7 @@ function initInteraction(root, st) {
         lastTouch.totalMovement = 0;
         touchStartTime = getTime();
         touchStartTargetAng = targetAng;
+        swipeStartFired = false;
         ring.openTarget = 1;
     });
     carouselUI.createEvent("TouchMoveEvent").bind(function (args) {
@@ -557,6 +562,11 @@ function initInteraction(root, st) {
         const pos = st.screenPointToLocalPoint(args.getTouchPosition());
         const offt = pos.x - lastTouch.pos.x;
         lastTouch.totalMovement += Math.abs(offt);
+        // Fire swipe-start the first time we cross from "tap" into "swipe" territory
+        if (!swipeStartFired && lastTouch.totalMovement > TAP_THRESHOLD) {
+            swipeStartFired = true;
+            script.onSwipeStart.trigger();
+        }
         targetAng += script.touchSensitivity * offt;
         // Keep targetAng within PI of currentAng so the offset calculation never flips direction.
         if (targetAng - currentAng > Math.PI) targetAng = currentAng + Math.PI;
@@ -577,6 +587,10 @@ function initInteraction(root, st) {
         }
         touching = false;
         touchId = null;
+        if (swipeStartFired) {
+            swipeStartFired = false;
+            script.onSwipeEnd.trigger();
+        }
         if (items.length < 1) {
             return;
         }
@@ -744,8 +758,9 @@ function updateItems(magnetForce, force) {
 
     // Animate selection ring
     ring.open += 0.6 * (ring.openTarget - ring.open);
-    const ringScale = 1 + 0.4 * ring.open;
-    const ringAlpha = alpha - 0.4 * ring.open;
+    const ringExpansion = (script.ringExpansion !== undefined) ? script.ringExpansion : 0.4;
+    const ringScale = 1 + ringExpansion * ring.open;
+    const ringAlpha = alpha - ringExpansion * ring.open;
     const aspect = (script.itemAspect && script.itemAspect > 0) ? script.itemAspect : 1.0;
     const ringBase = ringScale * (script.itemSize + script.ringMargin);
     ring.st.anchors.setSize(new vec2(ringBase * aspect, ringBase));

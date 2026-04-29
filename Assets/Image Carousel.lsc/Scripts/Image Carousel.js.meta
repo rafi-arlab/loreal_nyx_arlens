@@ -152,6 +152,7 @@
     magnetForce: false
     opacity: false
     overrideRingRenderOrder: false
+    ringExpansion: false
     ringMargin: false
     ringMaterial: true
     ringRenderOrder: false
@@ -185,6 +186,7 @@
       backgroundColor: !<Vec4> {x: 0.000000, y: 0.000000, z: 0.000000, w: 0.000000}
       advanced: true
       ringMargin: !<float> 0.000000
+      ringExpansion: 0.400000
       itemRotation: !<float> 0.000000
       itemMaterial: !<reference.Material> c7693d0e-88fc-4f79-aead-39c5f37df506
       ringMaterial: !<reference.Material> 6b9508b1-44be-43dc-ae53-07b83c3e708a

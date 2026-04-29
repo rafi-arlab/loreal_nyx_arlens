@@ -1,0 +1,76 @@
+- !<ObjectPrefab/054961ed-b8e1-4f44-b0e1-9e0a503fbf2a>
+  PackagePath: ""
+  objects:
+    - !<own> b10c4e38-fe2c-427a-88c9-656663a9bece
+  LazyLoading: false
+  RetainAssets: true
+- !<SceneObject/b10c4e38-fe2c-427a-88c9-656663a9bece>
+  PrefabRemaps:
+    - b10c4e38-fe2c-427a-88c9-656663a9bece: b10c4e38-fe2c-427a-7736-9a999c564131
+    - b7cb7c96-a94f-43f9-9c79-796090254543: b7cb7c96-a94f-43f9-6386-869f6fdababc
+    - c8278ee5-bfe2-4e9a-9755-d488433e7767: c8278ee5-bfe2-4e9a-68aa-2b77bcc18898
+  Name: drop
+  Enabled: true
+  Layers: 1048576
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b7cb7c96-a94f-43f9-9c79-796090254543
+    - !<own> c8278ee5-bfe2-4e9a-9755-d488433e7767
+- !<ScreenTransform/b7cb7c96-a94f-43f9-9c79-796090254543>
+  PrefabRemaps:
+    []
+  Name: Screen Transform
+  Enabled: true
+  IsAdvanced: false
+  Constraints:
+    pinToLeft: false
+    pinToTop: false
+    pinToRight: false
+    pinToBottom: false
+    fixedWidth: true
+    fixedHeight: true
+    deactivatedFixedSprite: false
+    deactivatedFixedPivot: false
+  Pivot: {x: 0.000000, y: 0.000000}
+  Transform:
+    position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    hasSegmentScaleCompensation: false
+  RawMode: true
+  ForceBasic: true
+  Anchor:
+    left: 0.000000
+    bottom: 0.000000
+    right: 0.000000
+    top: 0.000000
+  Offset:
+    left: -0.250000
+    bottom: -1.000000
+    right: 0.250000
+    top: 1.000000
+- !<Image/c8278ee5-bfe2-4e9a-9755-d488433e7767>
+  PrefabRemaps:
+    []
+  Name: Image
+  Enabled: true
+  RenderOrder: 99
+  StretchMode: Fit
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 1415a100-9b5c-4eba-92ed-4a6b2c981ba7
+  FlipX: false
+  FlipY: false
+  RotationAngle: 0
+  Pivot: {x: 0.000000, y: 0.000000}
+  ExtentsTarget: !<reference> 00000000-0000-0000-0000-000000000000

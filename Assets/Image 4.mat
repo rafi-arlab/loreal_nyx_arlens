@@ -37,7 +37,7 @@
     baseTex:
       typeIdx: 9
       value:
-        id: 82520f8c-6def-409f-ab34-bbc58b93c8f9
+        id: d92f1dee-033f-4bba-9e50-4404094f7bb2
         sampler:
           filteringMode: Trilinear
           wrapModeU: ClampToEdge

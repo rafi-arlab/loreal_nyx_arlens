@@ -30,13 +30,21 @@
     blurMaterial: false
     blurPropertyName: false
     carousel: false
+    carouselControllerScript: false
+    carouselDefaultIndex: false
+    carouselHintId: false
     carouselOffscreenX: false
+    carouselScript: false
     carouselSlideDuration: false
     carouseldelay: false
     compressBackZ: false
     compressDuration: false
     compressScale: false
+    helperFadeInDelay: false
+    helperFadeInDuration: false
+    helperImage: false
     holdDuration: false
+    introHintId: false
     launchDuration: false
     launchUpY: false
     mirrorTarget: false
@@ -45,6 +53,21 @@
     parkOffsetX: false
     parkOffsetY: false
     product: false
+    projectileCount: false
+    projectileDistanceVariation: false
+    projectileEndScale: false
+    projectileFadeDelay: false
+    projectileFadeDuration: false
+    projectileMinAngle: false
+    projectileOffsetX: false
+    projectileOffsetY: false
+    projectilePrefab: false
+    projectileScaleVariation: false
+    projectileShootDistance: false
+    projectileShootDuration: false
+    projectileSpawnParent: false
+    projectileSpawnStagger: false
+    projectileSpread: false
     rotationDeg: false
     slideDistance: false
     slideDuration: false
@@ -72,9 +95,14 @@
       slideDuration: 1.500000
       staggerDelay: 0.500000
       carouseldelay: 0.500000
+      introHintId: 0
+      carouselHintId: 1
       tapTarget: !<reference.InteractionComponent> 00000000-0000-0000-0000-000000000000
       textsSlideOutDelay: !<float> 0.000000
       carousel: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
+      carouselScript: !<reference.ScriptComponent> 00000000-0000-0000-0000-000000000000
+      carouselControllerScript: !<reference.ScriptComponent> 00000000-0000-0000-0000-000000000000
+      carouselDefaultIndex: 7
       carouselSlideDuration: 0.800000
       carouselOffscreenX: -2.500000
       product: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
@@ -88,11 +116,29 @@
       holdDuration: 0.120000
       launchUpY: 0.300000
       launchDuration: 0.300000
+      projectilePrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      projectileSpawnParent: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      projectileOffsetX: !<float> 0.000000
+      projectileOffsetY: !<float> 0.000000
+      projectileCount: 10
+      projectileSpread: !<float> 60.000000
+      projectileMinAngle: !<float> 20.000000
+      projectileShootDistance: 0.500000
+      projectileDistanceVariation: 0.400000
+      projectileShootDuration: 0.350000
+      projectileEndScale: !<float> 1.000000
+      projectileFadeDelay: 0.200000
+      projectileFadeDuration: 0.500000
+      projectileScaleVariation: 0.300000
+      projectileSpawnStagger: 0.030000
       slideTarget: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
       parkOffsetX: !<float> 0.000000
       parkOffsetY: !<float> 0.000000
       parkDelay: 0.100000
       parkDuration: 0.600000
+      helperImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      helperFadeInDelay: 0.100000
+      helperFadeInDuration: 0.500000
       blurMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       blurPropertyName: blurAmount
       blurAmount: 0.500000
