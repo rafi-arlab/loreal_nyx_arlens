@@ -14,8 +14,8 @@ dock:
             type: section
             current: 0
         sizes:
-          - 548
-          - 385
+          - 615
+          - 198
         type: splitter
         orientation: vertical
       - items:
@@ -30,8 +30,6 @@ dock:
                 Uuid: 3457c0fc-d0b0-4bdf-8f4a-ac1367e842e8
               - persistentName: Snap.Plugin.Gui.SceneHierarchyEditor
                 Uuid: 86465959-4809-4a40-8090-5b3f62e79b8f
-              - persistentName: Com.Snap.LensBasedEditors
-                Uuid: 66f881e5-e4bd-49f7-af09-002a85bfb290
             type: section
             current: 0
           - items:
@@ -40,8 +38,8 @@ dock:
             type: section
             current: 0
         sizes:
-          - 500
-          - 433
+          - 614
+          - 199
         type: splitter
         orientation: vertical
       - items:
@@ -55,9 +53,9 @@ dock:
         type: section
         current: 0
     sizes:
+      - 295
+      - 424
       - 360
-      - 545
-      - 445
-      - 551
+      - 440
     type: splitter
     orientation: horizontal

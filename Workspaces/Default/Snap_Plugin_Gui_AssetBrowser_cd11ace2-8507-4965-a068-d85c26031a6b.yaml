@@ -1,7 +1,7 @@
 CollapsedEntities:
   type: stringset
   value:
-    size: 421
+    size: 467
     values:
       - ""
       - 26 Undetectable Shades Stickers.png
@@ -9,14 +9,28 @@ CollapsedEntities:
       - BW.png
       - Base.png
       - Box.mesh
+      - Butterfly Pack.lspkg
+      - Butterfly Pack.lspkg/Animation
       - Butterfly Pack.lspkg/Animation/Armature.animationLayer
+      - Butterfly Pack.lspkg/Animation/Butterfly_Left_Jnt 2.animationLayer
+      - Butterfly Pack.lspkg/Animation/Butterfly_Left_Jnt.animationLayer
+      - Butterfly Pack.lspkg/Animation/Butterfly_Right_Jnt 2.animationLayer
+      - Butterfly Pack.lspkg/Animation/Butterfly_Right_Jnt.animationLayer
       - Butterfly Pack.lspkg/Animation/Scene 2.animationMixerLayer
       - Butterfly Pack.lspkg/Animation/Scene.animationMixerLayer
+      - Butterfly Pack.lspkg/Butterfly__PLACE_IN_SCENE.prefab
       - Butterfly Pack.lspkg/Materials
       - Butterfly Pack.lspkg/Materials/body 2.mat
       - Butterfly Pack.lspkg/Materials/body.mat
       - Butterfly Pack.lspkg/Materials/wings 2.mat
       - Butterfly Pack.lspkg/Materials/wings.mat
+      - Butterfly Pack.lspkg/Meshes
+      - Butterfly Pack.lspkg/Meshes/butterfly_body 2.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_body.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_body_2 2.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_body_2.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_wings 2.mesh
+      - Butterfly Pack.lspkg/Meshes/butterfly_wings.mesh
       - Butterfly Pack.lspkg/Shaders
       - Butterfly Pack.lspkg/Shaders/body.ss_graph
       - Butterfly Pack.lspkg/Textures
@@ -34,6 +48,13 @@ CollapsedEntities:
       - Envmaps/Echopark_DEFAULT.hdr
       - Envmaps/Echopark_DEFAULT.hdr/Diffuse
       - Envmaps/Echopark_DEFAULT.hdr/Specular
+      - Face Mask.mat
+      - FaceMask - Copy.png
+      - FaceMask.png
+      - FaceMask.png~
+      - FaceMaskOpacity - Copy.jpg
+      - FaceMaskOpacity.jpg
+      - FaceMaskOpacity.jpg~
       - Facial Features Segmentation.lsc
       - Facial Features Segmentation.lsc/Device Camera Texture.deviceCameraTexture
       - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc
@@ -79,7 +100,12 @@ CollapsedEntities:
       - Image 24.mat
       - Image 25.mat
       - Image 26.mat
+      - Image 27.mat
+      - Image 28.mat
+      - Image 29.mat
       - Image 3.mat
+      - Image 30.mat
+      - Image 31.mat
       - Image 4.mat
       - Image 5.mat
       - Image 6.mat
@@ -107,11 +133,19 @@ CollapsedEntities:
       - Image.mat
       - Image.png
       - MaterialParams.png
+      - Materials
       - Materials/3d_hints_render.mat
       - Materials/logo.mat
+      - Materials/restart_button.mat
+      - NYX Make_Em Wonder 2D Assets
       - NYX Make_Em Wonder 2D Assets/Background
       - NYX Make_Em Wonder 2D Assets/Background/Background.png
       - NYX Make_Em Wonder 2D Assets/Background/Bottom Gradient.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Butterfly Outline.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Butterfly Outline.png~
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Butterfly To Color.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Butterfly To Color.png-autosave.kra
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 10.png
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 11.png
@@ -139,7 +173,11 @@ CollapsedEntities:
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 7.png
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 8.png
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Color Shades/Group 9.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Textures
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Textures/Device Camera Texture.deviceCameraTexture
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Textures/UI
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Textures/UI/ui-reset-button.png
+      - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Textures/butterflyrev.png
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Textures/product.png
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Textures/shade1.png
       - NYX Make_Em Wonder 2D Assets/Butterfly Elements/Textures/shade1.png~
@@ -213,13 +251,14 @@ CollapsedEntities:
       - Occluder.mat
       - PBR 2.mat
       - PBR 3.mat
+      - PBR 4.mat
+      - PBR 5.mat
+      - PBR 6.mat
       - PBR.mat
       - Particles Texture.png
       - Passes
       - Passes/flat.ss_graph
-      - Refraction Material.lspkg
-      - Refraction Material.lspkg/Refraction.mat
-      - Refraction Material.lspkg/Refraction.ss_graph
+      - Pure-White-1.jpg
       - Refraction Material.lspkg/Screen Texture.screenTexture
       - Refraction Material.lspkg/package.native
       - Render Targets
@@ -237,6 +276,7 @@ CollapsedEntities:
       - Scripts/Scene Controllers/RestartController.js
       - Scripts/Scene Controllers/SelfieWorldController.js
       - Scripts/Scripts.code-workspace
+      - Scripts/SkinSampler.js
       - Scripts/TweenManager
       - Scripts/TweenManager/CustomTweenManager.js
       - Scripts/TweenManager/Tween.js
@@ -252,11 +292,15 @@ CollapsedEntities:
       - Segmentation Texture.segmentationTexture
       - Simple Emitter.vfxgraph
       - Zoom Blur.mat
+      - butterflies.lspkg
       - butterflies.lspkg/Base.png
+      - butterflies.lspkg/Butterfly.mat
+      - butterflies.lspkg/Butterfly1
       - butterflies.lspkg/Butterfly1/Animations
       - butterflies.lspkg/Butterfly1/Animations/Scene.animationAsset
       - butterflies.lspkg/Butterfly1/Meshes
       - butterflies.lspkg/Butterfly1/Meshes/Retopo_Curve.mesh
+      - butterflies.lspkg/Butterfly2
       - butterflies.lspkg/Butterfly2/Animations
       - butterflies.lspkg/Butterfly2/Animations/Scene.animationAsset
       - butterflies.lspkg/Butterfly2/Meshes
@@ -264,6 +308,7 @@ CollapsedEntities:
       - butterflies.lspkg/Normal.png
       - butterflies.lspkg/Object 0.prefab
       - butterflies.lspkg/uber_pbr.ss_graph
+      - butterfly.renderTarget
       - color_correction.ss_graph
       - compressed
       - compressed/26 sticker
@@ -423,5 +468,6 @@ CollapsedEntities:
       - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_05.png
       - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_06.png
       - tiles/NYX-PMU-Makeup-Face-Foundation-MAKE-EM-WONDER-FOUNDATION-MWF01-PALE-0800897275112-Range_02_07.png
+      - userwbg.renderTarget
       - zoom_blur.ss_graph
   options: 4

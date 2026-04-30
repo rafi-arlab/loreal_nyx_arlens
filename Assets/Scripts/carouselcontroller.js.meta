@@ -30,6 +30,7 @@
     carousel: false
     carouselHintId: false
     crossfadeRatioProperty: false
+    endOpacity: false
     extraImage: false
     extraTextures: false
     image: false
@@ -37,11 +38,14 @@
     introScripts: false
     mainScript: false
     nextTexProperty: false
+    peakIndex: false
+    peakOpacity: false
     prevTexProperty: false
     productCrossfadeDuration: false
     productNameFadeDuration: false
     productNameText: false
     productScalePulse: false
+    startOpacity: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -62,6 +66,10 @@
       crossfadeRatioProperty: crossfadeRatio
       productCrossfadeDuration: 0.400000
       productScalePulse: 0.100000
+      startOpacity: 0.300000
+      peakOpacity: 0.500000
+      endOpacity: 0.100000
+      peakIndex: 12
       productNameText: !<reference.Text> 00000000-0000-0000-0000-000000000000
       productNameFadeDuration: 0.250000
       introScripts: !<reference.ScriptComponent[]>

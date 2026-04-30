@@ -36,7 +36,7 @@
       value: 0
     baseColor:
       typeIdx: 5
-      value: {x: 0.619608, y: 0.443137, z: 0.137255, w: 0.588235}
+      value: {x: 0.890196, y: 0.631373, z: 0.427451, w: 1.000000}
     baseTex:
       typeIdx: 9
       value:

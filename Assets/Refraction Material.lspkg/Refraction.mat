@@ -120,7 +120,7 @@
     background:
       typeIdx: 9
       value:
-        id: 4bd17791-36f5-44e5-a8cf-07ed753c1545
+        id: f6813892-2b4d-4363-8f23-8de0fc360adb
         sampler:
           filteringMode: Trilinear
           wrapModeU: MirroredRepeat
@@ -146,11 +146,11 @@
       value: 0.000000
     exponent:
       typeIdx: 1
-      value: 1.890000
+      value: 0.000000
     intensity:
       typeIdx: 1
       value: 0.000000
     thickness:
       typeIdx: 1
-      value: 2.000000
+      value: 0.000000
   Pass: !<reference> df48bc19-1acd-4759-ae62-c00394269c70

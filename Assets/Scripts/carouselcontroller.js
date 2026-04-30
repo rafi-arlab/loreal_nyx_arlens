@@ -13,6 +13,13 @@
 //@input float productScalePulse = 0.1 {"label":"Scale Pulse (0-1)", "hint":"How much to scale up at the midpoint of the crossfade. 0=no pulse, 0.1=110% peak, 0.2=120%."}
 
 //@ui {"widget":"separator"}
+//@ui {"widget":"label", "label":"Foundation Opacity (per carousel index)"}
+//@input float startOpacity = 0.3 {"label":"Start Opacity (index 0)", "widget":"slider", "min":0, "max":1, "step":0.01}
+//@input float peakOpacity = 0.5 {"label":"Peak Opacity (middle)", "widget":"slider", "min":0, "max":1, "step":0.01}
+//@input float endOpacity = 0.1 {"label":"End Opacity (last index)", "widget":"slider", "min":0, "max":1, "step":0.01}
+//@input int peakIndex = 12 {"label":"Peak Index", "hint":"Which carousel index gets peak opacity. Indices below this ramp up from start, above ramp down to end."}
+
+//@ui {"widget":"separator"}
 //@ui {"widget":"label", "label":"Product Name (fades on selection switch)"}
 //@input Component.Text productNameText {"label":"Product Name Text"}
 //@input float productNameFadeDuration = 0.25 {"label":"Fade Duration (each direction)"}
@@ -152,8 +159,11 @@ function applySelection(index, texture, color, animate) {
         if (texture) script.image.mainPass.baseTex = texture
         if (color) script.image.mainPass.baseColor = color
     }
-    if (script.butterflymat) script.butterflymat.mainPass.colorTint = color
-
+    if (script.butterflymat) {
+        script.butterflymat.mainPass.colorTint = color
+        script.butterflymat.mainPass.baseColor = color
+        script.butterflymat.mainPass.opacityMul = calculateFoundationOpacity(index)
+    }
     // Product image — uses crossfade shader
     applyProductCrossfade(index, animate)
 
@@ -333,4 +343,34 @@ function setTextAlpha(textComp, a) {
     if (!textComp || !textComp.textFill) return
     const c = textComp.textFill.color
     textComp.textFill.color = new vec4(c.r, c.g, c.b, a)
+}
+
+// Foundation opacity ramps by carousel index:
+//   index 0           → startOpacity
+//   index = peakIndex → peakOpacity
+//   index = last      → endOpacity
+// Linearly interpolated on each side of the peak.
+function calculateFoundationOpacity(index) {
+    if (typeof index !== "number" || index < 0) return script.peakOpacity
+
+    const total = PRODUCT_NAMES.length
+    const peak = script.peakIndex
+    const last = total - 1
+
+    if (index <= peak) {
+        const t = peak > 0 ? index / peak : 0
+        return script.startOpacity + t * (script.peakOpacity - script.startOpacity)
+    } else {
+        const denom = last - peak
+        const t = denom > 0 ? (index - peak) / denom : 0
+        return script.peakOpacity + t * (script.endOpacity - script.peakOpacity)
+    }
+}
+
+function colorString(c) {
+    const r255 = Math.round(c.r * 255)
+    const g255 = Math.round(c.g * 255)
+    const b255 = Math.round(c.b * 255)
+    return "rgb(" + r255 + ", " + g255 + ", " + b255 + ") = (" +
+           c.r.toFixed(2) + ", " + c.g.toFixed(2) + ", " + c.b.toFixed(2) + ")"
 }

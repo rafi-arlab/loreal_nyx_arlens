@@ -52,6 +52,10 @@
     parkDuration: false
     parkOffsetX: false
     parkOffsetY: false
+    postLaunchDelay: false
+    postLaunchObject1: false
+    postLaunchObject2: false
+    postLaunchStagger: false
     product: false
     projectileCount: false
     projectileDistanceVariation: false
@@ -139,6 +143,10 @@
       helperImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
       helperFadeInDelay: 0.100000
       helperFadeInDuration: 0.500000
+      postLaunchObject1: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      postLaunchObject2: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      postLaunchDelay: 0.050000
+      postLaunchStagger: 0.150000
       blurMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       blurPropertyName: blurAmount
       blurAmount: 0.500000

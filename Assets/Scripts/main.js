@@ -64,6 +64,13 @@
 //@input float helperFadeInDuration = 0.5 {"label":"Fade In Duration"}
 
 //@ui {"widget":"separator"}
+//@ui {"widget":"label", "label":"Post-Launch Animations (enable SceneObjects after bottle launches)"}
+//@input SceneObject postLaunchObject1 {"label":"Animation Object 1", "hint":"SceneObject with an animation component. Disable it in editor; this enables it after the launch."}
+//@input SceneObject postLaunchObject2 {"label":"Animation Object 2"}
+//@input float postLaunchDelay = 0.05 {"label":"Delay After Launch", "hint":"Pause between launch end and first object enabling"}
+//@input float postLaunchStagger = 0.15 {"label":"Stagger Between Objects"}
+
+//@ui {"widget":"separator"}
 //@ui {"widget":"label", "label":"Optional zoom blur (during wiggle)"}
 //@input Asset.Material blurMaterial {"label":"Blur Material", "hint":"Material with a 0-1 blur factor property"}
 //@input string blurPropertyName = "blurAmount" {"label":"Blur Property Name", "showIf":"blurMaterial"}
@@ -91,6 +98,10 @@ script.createEvent("OnStartEvent").bind(() => {
         const c = script.helperImage.mainPass.baseColor
         script.helperImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, 0)
     }
+
+    // Disable post-launch animation SceneObjects until the cannon fires
+    if (script.postLaunchObject1) script.postLaunchObject1.enabled = false
+    if (script.postLaunchObject2) script.postLaunchObject2.enabled = false
 
     // Capture the carousel's rest position, park it offscreen-left, and disable its SceneObject.
     // Disabling the SceneObject is the most reliable way to kill all interactions while it's
@@ -329,6 +340,12 @@ function fireCannon() {
         shootProjectiles(script.wiggleDuration + script.compressDuration + script.holdDuration)
     }
 
+    // Post-launch animations: enable the SceneObjects after the launch finishes (their
+    // animation components auto-play when enabled).
+    const launchEndTime = script.wiggleDuration + script.compressDuration + script.holdDuration + script.launchDuration
+    schedulePostLaunchAnim(script.postLaunchObject1, launchEndTime + script.postLaunchDelay, "Object 1")
+    schedulePostLaunchAnim(script.postLaunchObject2, launchEndTime + script.postLaunchDelay + script.postLaunchStagger, "Object 2")
+
     // PHASE 4 — optional slide-out on a separate ScreenTransform target.
     // Reads the target's anchor center in onStart so the offset adds to its actual position
     // at that moment, regardless of what the cannon did to the product.
@@ -358,6 +375,28 @@ function fireCannon() {
         // No slide-out configured — fade in the helper right after launch ends instead
         fadeInHelperImage(script.wiggleDuration + script.compressDuration + script.holdDuration + script.launchDuration)
     }
+}
+
+// Enables a SceneObject after delaySec seconds. Animation components on the SceneObject
+// (AnimationMixer, AnimationPlayer, etc.) auto-play when their parent is enabled.
+function schedulePostLaunchAnim(so, delaySec, label) {
+    if (!so) return
+    if (delaySec <= 0) {
+        so.enabled = true
+        print("Post-launch " + label + ": enabled immediately")
+        return
+    }
+    new global.CustomTween({
+        name: "postLaunch_" + label,
+        duration: delaySec,
+        delay: 0,
+        easing: global.Easings.Linear,
+        onUpdate: () => {},
+        onComplete: () => {
+            so.enabled = true
+            print("Post-launch " + label + ": enabled at +" + delaySec.toFixed(2) + "s")
+        }
+    }).start()
 }
 
 // Fades the helper image from 0 → 1 alpha after the bottle has slid away.
