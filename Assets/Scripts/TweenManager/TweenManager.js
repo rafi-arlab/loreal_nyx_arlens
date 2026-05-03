@@ -40,7 +40,7 @@ global.TWEEN.Tween.prototype._pauseTime = null;
 
 global.TWEEN.Tween.prototype.resume = function(tweenName) {
     if (!this._isPaused) {
-        debugPrint("Tween Manager: " + tweenName + " has not been paused. Did you mean to call startTween this Tween instead?");
+        debugprint("Tween Manager: " + tweenName + " has not been paused. Did you mean to call startTween this Tween instead?");
         return;
     }
 
@@ -53,7 +53,7 @@ global.TWEEN.Tween.prototype.resume = function(tweenName) {
 
 global.TWEEN.Tween.prototype.pause = function(tweenName) {
     if (this._isPaused) {
-        debugPrint("Tween Manager: Warning, " + tweenName + ", has already been paused.");
+        debugprint("Tween Manager: Warning, " + tweenName + ", has already been paused.");
         return;
     }
 
@@ -96,10 +96,10 @@ function resumeTween(tweenObject, _tweenName) {
                 tweenScriptComponent.tween.resume(tweenName);
             }
         } else {
-            debugPrint("Tween Manager: Warning, trying to resume " + tweenName + ", which hasn't been initialized", true);
+            debugprint("Tween Manager: Warning, trying to resume " + tweenName + ", which hasn't been initialized", true);
         }
     } else {
-        debugPrint("Tween Manager: Trying to resume " + tweenName + ", which does not exist. Ensure that the Tween Type has been initialized and started.", true);
+        debugprint("Tween Manager: Trying to resume " + tweenName + ", which does not exist. Ensure that the Tween Type has been initialized and started.", true);
     }
 }
 
@@ -121,10 +121,10 @@ function pauseTween(tweenObject, _tweenName) {
                 tweenScriptComponent.tween.pause(tweenName);
             }
         } else {
-            debugPrint("Tween Manager: Warning, trying to pause " + tweenName + ", which hasn't been initialized", true);
+            debugprint("Tween Manager: Warning, trying to pause " + tweenName + ", which hasn't been initialized", true);
         }
     } else {
-        debugPrint("Tween Manager: Trying to pause " + tweenName + ", which does not exist. Ensure that the Tween Type has been initialized and started.", true);
+        debugprint("Tween Manager: Trying to pause " + tweenName + ", which does not exist. Ensure that the Tween Type has been initialized and started.", true);
     }
 }
 
@@ -142,7 +142,7 @@ function isPaused(tweenObject, tweenName) {
         return false;
     }
 
-    debugPrint("TweenManager: You are trying to check if " + tweenName + " is currently paused, but a Tween of that type does not exist on " + tweenObject.name + ".", true);
+    debugprint("TweenManager: You are trying to check if " + tweenName + " is currently paused, but a Tween of that type does not exist on " + tweenObject.name + ".", true);
 }
 
 // Return true if a tween is playing, false otherwise
@@ -160,14 +160,14 @@ function isPlaying(tweenObject, tweenName) {
         return false;
     }
 
-    debugPrint("TweenManager: You are trying to check if " + tweenName + " is currently playing, but a Tween of that type does not exist on " + tweenObject.name + ".", true);
+    debugprint("TweenManager: You are trying to check if " + tweenName + " is currently playing, but a Tween of that type does not exist on " + tweenObject.name + ".", true);
 }
 
 // Global function to start a tween on a specific object
 function startTween(tweenObject, tweenName, completeCallback, startCallback, stopCallback) {
     var tweenScriptComponent = findTween(tweenObject, tweenName);
     if (tweenScriptComponent) {
-        debugPrint("Tween Manager: Starting " + tweenName);
+        debugprint("Tween Manager: Starting " + tweenName);
 
         // Remove tween if it already exists
         if (tweenScriptComponent.tween) {
@@ -248,7 +248,7 @@ function startTween(tweenObject, tweenName, completeCallback, startCallback, sto
 function stopTween(tweenObject, tweenName) {
     var tweenScriptComponent = findTween(tweenObject, tweenName);
     if (tweenScriptComponent) {
-        debugPrint("Tween Manager: Stopping " + tweenName);
+        debugprint("Tween Manager: Stopping " + tweenName);
         if (tweenScriptComponent.tweenType == "chain") {
             if (tweenScriptComponent.playAll && tweenScriptComponent.allTweens) {
                 for (var i = 0; i < tweenScriptComponent.allTweens.length; i++) {
@@ -264,7 +264,7 @@ function stopTween(tweenObject, tweenName) {
                     tweenScriptComponent.tween.stop();
                 }
             } else {
-                debugPrint("Tween Manager: Warning, trying to stop " + tweenName + ", which hasn't been started");
+                debugprint("Tween Manager: Warning, trying to stop " + tweenName + ", which hasn't been started");
             }
 
             return;
@@ -279,7 +279,7 @@ function stopTween(tweenObject, tweenName) {
                 tweenScriptComponent.tween.stop();
             }
         } else {
-            debugPrint("Tween Manager: Warning, trying to stop " + tweenName + ", which hasn't been started");
+            debugprint("Tween Manager: Warning, trying to stop " + tweenName + ", which hasn't been started");
         }
     }
 }
@@ -292,7 +292,7 @@ function setTimeValue(tweenObject, tweenName, timeValue) {
         if (tweenScriptComponent.setTime) {
             tweenScriptComponent.setTime(timeValue);
         } else {
-            debugPrint("Tween Manager: You cannot manually set the start value of " + tweenName);
+            debugprint("Tween Manager: You cannot manually set the start value of " + tweenName);
         }
     }
 }
@@ -304,7 +304,7 @@ function setStartValue(tweenObject, tweenName, startValue) {
         if (tweenScriptComponent.setStart) {
             tweenScriptComponent.setStart(startValue);
         } else {
-            debugPrint("Tween Manager: You cannot manually set the start value of " + tweenName);
+            debugprint("Tween Manager: You cannot manually set the start value of " + tweenName);
         }
     }
 }
@@ -317,7 +317,7 @@ function setEndValue(tweenObject, tweenName, endValue) {
         if (tweenScriptComponent.setEnd) {
             tweenScriptComponent.setEnd(endValue);
         } else {
-            debugPrint("Tween Manager: You cannot manually set the end value of " + tweenName);
+            debugprint("Tween Manager: You cannot manually set the end value of " + tweenName);
         }
     }
 }
@@ -326,7 +326,7 @@ function setEndValue(tweenObject, tweenName, endValue) {
 function resetObject(tweenObject, tweenName) {
     var tweenScriptComponent = findTween(tweenObject, tweenName);
     if (tweenScriptComponent) {
-        debugPrint("Tween Manager: Resetting Object " + tweenName);
+        debugprint("Tween Manager: Resetting Object " + tweenName);
         tweenScriptComponent.resetObject();
     }
 }
@@ -339,15 +339,15 @@ function resetTween(tweenObject, tweenName) {
 
 function resetTweenComponent(tweenScriptComponent) {
     if (tweenScriptComponent) {
-        debugPrint("Tween Manager: Resetting tween " + tweenScriptComponent.tweenName);
+        debugprint("Tween Manager: Resetting tween " + tweenScriptComponent.tweenName);
 
         if (tweenScriptComponent.tweenType == "chain") {
             tweenScriptComponent.backwards = false;
-            debugPrint("Tween Manager: Chain Tween reset is not fully supported");
+            debugprint("Tween Manager: Chain Tween reset is not fully supported");
         }
 
         if (tweenScriptComponent.movementType && tweenScriptComponent.movementType > 0) {
-            debugPrint("Tween Manager: Reset for this tween movement type is not fully supported");
+            debugprint("Tween Manager: Reset for this tween movement type is not fully supported");
         }
 
         // Remove tween if it already exists
@@ -378,7 +378,7 @@ function restartAutoTweens() {
         var tweenScriptComponent = script.registry[i];
 
         if (tweenScriptComponent && tweenScriptComponent.playAutomatically) {
-            debugPrint("Restarting tween " + tweenScriptComponent.tweenName);
+            debugprint("Restarting tween " + tweenScriptComponent.tweenName);
 
             // Start the tween
             tweenScriptComponent.startTween();
@@ -390,7 +390,7 @@ script.registry = [];
 
 function addToRegistry(tweenScriptComponent) {
     if (tweenScriptComponent) {
-        debugPrint("Adding tween " + tweenScriptComponent.tweenName + " to Tween Manager registry");
+        debugprint("Adding tween " + tweenScriptComponent.tweenName + " to Tween Manager registry");
         script.registry[script.registry.length++] = tweenScriptComponent;
         return true;
     }
@@ -452,12 +452,12 @@ function findTween(tweenObject, tweenName) {
                 }
             }
         } else {
-            debugPrint("Tween Manager: Tween type hasn't initialized. Ensure that " + tweenName + " is on \"Lens Turn On\" and that Tween Manager is at the top of the Objects Panel.", true);
+            debugprint("Tween Manager: Tween type hasn't initialized. Ensure that " + tweenName + " is on \"Lens Turn On\" and that Tween Manager is at the top of the Objects Panel.", true);
             return;
         }
     }
 
-    debugPrint("Tween Manager: Tween, " + tweenName + ", is not found. Ensure that " + tweenName + " is on \"Lens Turn On\" and that Tween Manager is at the top of the Objects Panel.", true);
+    debugprint("Tween Manager: Tween, " + tweenName + ", is not found. Ensure that " + tweenName + " is on \"Lens Turn On\" and that Tween Manager is at the top of the Objects Panel.", true);
 }
 
 // Finds tween on an object and its children by name
@@ -472,7 +472,7 @@ function findTweenRecursive(tweenObject, tweenName) {
                 }
             }
         } else {
-            debugPrint("Tween Manager: Tween type hasn't initialized. Ensure that " + tweenName + " is on \"Lens Turn On\" and that Tween Manager is at the top of the Objects Panel.", true);
+            debugprint("Tween Manager: Tween type hasn't initialized. Ensure that " + tweenName + " is on \"Lens Turn On\" and that Tween Manager is at the top of the Objects Panel.", true);
             return;
         }
     }
@@ -497,22 +497,22 @@ function getGenericTweenValue(tweenObject, tweenName) {
                 if (scriptComponent.tweenType == "value") {
                     if (scriptComponent.tween) {
                         if (!scriptComponent.tween._isPlaying) {
-                            debugPrint("Tween Manager: Tween Value, " + tweenName + ", is not currently playing. Ensure that it has been started by either calling its startTween() function or by setting it to Play Automatically.", true);
+                            debugprint("Tween Manager: Tween Value, " + tweenName + ", is not currently playing. Ensure that it has been started by either calling its startTween() function or by setting it to Play Automatically.", true);
                         }
                     } else {
-                        debugPrint("Tween Manager: Tween Value, " + tweenName + ", has not been set up. Ensure that this Tween Value is ordered before every other script that uses it in the Objects Panel and Inspector. Try initializing it in the Initialized event and scripting in the Lens Turn On event.", true);
+                        debugprint("Tween Manager: Tween Value, " + tweenName + ", has not been set up. Ensure that this Tween Value is ordered before every other script that uses it in the Objects Panel and Inspector. Try initializing it in the Initialized event and scripting in the Lens Turn On event.", true);
                     }
 
                     return scriptComponent.value;
                 }
             }
         } else {
-            debugPrint("Tween Manager: Tween Value, " + tweenName + ", hasn't initialized. Needs to initialize prior to scripting playback. Likely an order of operations issue. Try initializing tween type in the Initialized event and scripting it in the Lens Turn On event. Or, try moving the Tween Manager to the top of the Objects hierarchy.", true);
+            debugprint("Tween Manager: Tween Value, " + tweenName + ", hasn't initialized. Needs to initialize prior to scripting playback. Likely an order of operations issue. Try initializing tween type in the Initialized event and scripting it in the Lens Turn On event. Or, try moving the Tween Manager to the top of the Objects hierarchy.", true);
             return;
         }
     }
 
-    debugPrint("Tween Manager: Tween Value, " + tweenName + ", is not found. Ensure that " + tweenName + " is enabled and the Tween Name passed into this function exactly matches the specified Tween Name for this Tween Value in the Inspector.", true);
+    debugprint("Tween Manager: Tween Value, " + tweenName + ", is not found. Ensure that " + tweenName + " is enabled and the Tween Name passed into this function exactly matches the specified Tween Name for this Tween Value in the Inspector.", true);
 }
 
 // Returns the opposite easing type to the one passed in as a parameter; for use with ping pong
@@ -527,7 +527,7 @@ function getSwitchedEasingType(initialType) {
     }
 }
 
-function debugPrint(msg, force) {
+function debugprint(msg, force) {
     if (script.printDebugLog || force) {
         print(msg);
     }

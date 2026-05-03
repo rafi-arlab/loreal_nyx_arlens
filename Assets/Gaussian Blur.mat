@@ -1,8 +1,8 @@
-- !<Material/5acd76fd-4971-41bf-978e-77011c2a61e6>
+- !<Material/00b8cfbb-3098-4523-9d62-e7979be6ba5a>
   PackagePath: ""
   PassesInfo:
-    - !<own> 3777a255-a466-4124-a68f-b7e61b170673
-- !<PassInfo/3777a255-a466-4124-a68f-b7e61b170673>
+    - !<own> c1238bc4-1422-4de4-86fc-389b86f7e908
+- !<PassInfo/c1238bc4-1422-4de4-86fc-389b86f7e908>
   CachedProperties:
     []
   DepthWrite: false
@@ -24,14 +24,11 @@
       value: 0
     blurFactor:
       typeIdx: 1
-      value: 4.000000
-    samples:
-      typeIdx: 1
-      value: 1.000000
+      value: 0.600000
     screenTexture:
       typeIdx: 9
       value:
-        id: 5fb66008-8b7a-46ad-993d-bc02a71ddb18
+        id: f75d0e6d-2f06-4356-ae8f-2bb1d1b8a838
         sampler:
           filteringMode: Trilinear
           wrapModeU: ClampToEdge
@@ -40,7 +37,13 @@
           borderColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
           mipmaps: true
         type: Texture2D
-    stretch:
-      typeIdx: 1
-      value: 1.000000
-  Pass: !<reference> 8ed95ab0-28f6-435a-8cb1-e856436058cd
+    screenTextureSize:
+      typeIdx: 5
+      value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    screenTextureTransform:
+      typeIdx: 7
+      value:
+        0: {x: 1.000000, y: 0.000000, z: 0.000000}
+        1: {x: 0.000000, y: 1.000000, z: 0.000000}
+        2: {x: 0.000000, y: 0.000000, z: 1.000000}
+  Pass: !<reference> a452f52f-330f-4c5b-88b2-b6ac3db1ab4e

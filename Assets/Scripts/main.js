@@ -43,10 +43,10 @@
 //@input float projectileShootDistance = 0.5 {"label":"Shoot Distance (avg)"}
 //@input float projectileDistanceVariation = 0.4 {"label":"Distance Variation (0-1)", "hint":"Random distance per prefab. 0.4 = 60%–140% of avg, gives the arc-like spread."}
 //@input float projectileShootDuration = 0.35 {"label":"Shoot Duration"}
-//@input float projectileEndScale = 1.0 {"label":"End Scale"}
+//@input float projectileMinScale = 0.7 {"label":"Min Scale", "hint":"Smallest size a prefab can spawn at"}
+//@input float projectileMaxScale = 1.3 {"label":"Max Scale", "hint":"Largest size a prefab can spawn at. Each prefab picks a random size between Min and Max."}
 //@input float projectileFadeDelay = 0.2 {"label":"Fade Delay", "hint":"How long the prefab holds visible after parking"}
 //@input float projectileFadeDuration = 0.5 {"label":"Fade Duration"}
-//@input float projectileScaleVariation = 0.3 {"label":"Scale Variation (0-1)"}
 //@input float projectileSpawnStagger = 0.03 {"label":"Spawn Stagger (s)"}
 
 //@ui {"widget":"separator"}
@@ -65,10 +65,24 @@
 
 //@ui {"widget":"separator"}
 //@ui {"widget":"label", "label":"Post-Launch Animations (enable SceneObjects after bottle launches)"}
-//@input SceneObject postLaunchObject1 {"label":"Animation Object 1", "hint":"SceneObject with an animation component. Disable it in editor; this enables it after the launch."}
-//@input SceneObject postLaunchObject2 {"label":"Animation Object 2"}
-//@input float postLaunchDelay = 0.05 {"label":"Delay After Launch", "hint":"Pause between launch end and first object enabling"}
+//@input SceneObject postLaunchObject1 {"label":"Animation Object 1", "hint":"Slides off-screen (+X) while playing"}
+//@input SceneObject postLaunchObject2 {"label":"Animation Object 2", "hint":"Slides in from +X to its rest position while playing"}
+//@input SceneObject postLaunchObject1Sync {"label":"Animation Object 1 Sync", "hint":"Slides identically to Object 1 (e.g., silhouette butterfly)"}
+//@input float postLaunchDelay = 0.05 {"label":"Delay After Launch"}
 //@input float postLaunchStagger = 0.15 {"label":"Stagger Between Objects"}
+//@input float postLaunchSlideDistance1 = 1.0 {"label":"Object 1 Slide-Off Distance (X)", "hint":"How far Object 1 (and its sync) slide in +X over the slide duration"}
+//@input float postLaunchSlideDistance2 = 1.0 {"label":"Object 2 Slide-In Distance (X)", "hint":"How far +X Object 2 starts off, slides back to its rest position"}
+//@input float postLaunchSlideDuration = 0.8 {"label":"Slide Duration"}
+//@input SceneObject postLaunchObject2HeadAttachTarget {"label":"Object 2 Head Attach Target", "hint":"Head-tracked SceneObject Object 2 will snap to at the end of its slide-in. Leave empty to keep Object 2 in its original parent."}
+//@input vec3 postLaunchObject2HeadAttachOffset = {0, 0, 70} {"label":"Object 2 Head Attach Offset", "hint":"Local position relative to the attach target. Use Z=70+ to place it in front of the head, away from the face."}
+
+//@ui {"widget":"separator"}
+//@ui {"widget":"label", "label":"Object 2 Second Animation (different clip on AnimationPlayer)"}
+//@input Component.AnimationPlayer postLaunchObject2Player {"label":"Animation Player", "hint":"The AnimationPlayer on Object 2 holding the clips"}
+//@input int postLaunchObject2NextClipIndex = 1 {"label":"Next Clip Index", "hint":"Index of the second clip to play (0 or 1)"}
+//@input int postLaunchObject2FirstClipIndex = 0 {"label":"First Clip Index", "hint":"Index of the first clip — gets stopped before the second starts. Set to -1 to skip stopping."}
+//@input float postLaunchObject2AnimDuration = 2.0 {"label":"First Animation Duration (s)", "hint":"How long the first animation runs. Second starts this many seconds after Object 2 begins."}
+//@input float postLaunchObject2NextExtraDelay = 0 {"label":"Extra Delay Before Second"}
 
 //@ui {"widget":"separator"}
 //@ui {"widget":"label", "label":"Optional zoom blur (during wiggle)"}
@@ -85,6 +99,7 @@ const slideInTweens = []
 let tapped = false
 let carouselRestX = 0
 let carouselRestY = 0
+const postLaunchRestPos = { obj1: null, obj2: null, obj1Sync: null, obj3: null }
 
 script.createEvent("OnStartEvent").bind(() => {
     // Capture each text's editor position so we can return to it on tap
@@ -99,9 +114,20 @@ script.createEvent("OnStartEvent").bind(() => {
         script.helperImage.mainPass.baseColor = new vec4(c.r, c.g, c.b, 0)
     }
 
-    // Disable post-launch animation SceneObjects until the cannon fires
-    if (script.postLaunchObject1) script.postLaunchObject1.enabled = false
-    if (script.postLaunchObject2) script.postLaunchObject2.enabled = false
+    // Capture each post-launch object's rest position BEFORE disabling. Once disabled+re-enabled,
+    // the AnimationMixer may have moved them, so getLocalPosition() at slide-time would be wrong.
+    if (script.postLaunchObject1) {
+        postLaunchRestPos.obj1 = script.postLaunchObject1.getTransform().getLocalPosition()
+        script.postLaunchObject1.enabled = false
+    }
+    if (script.postLaunchObject2) {
+        postLaunchRestPos.obj2 = script.postLaunchObject2.getTransform().getLocalPosition()
+        script.postLaunchObject2.enabled = false
+    }
+    if (script.postLaunchObject1Sync) {
+        postLaunchRestPos.obj1Sync = script.postLaunchObject1Sync.getTransform().getLocalPosition()
+        script.postLaunchObject1Sync.enabled = false
+    }
 
     // Capture the carousel's rest position, park it offscreen-left, and disable its SceneObject.
     // Disabling the SceneObject is the most reliable way to kill all interactions while it's
@@ -341,10 +367,28 @@ function fireCannon() {
     }
 
     // Post-launch animations: enable the SceneObjects after the launch finishes (their
-    // animation components auto-play when enabled).
+    // animation components auto-play when enabled). Each gets a synchronized X-axis slide:
+    //   Object 1 + sync: slide OFF (start at rest, end at +slideDistance1)
+    //   Object 2:       slide IN (start at +slideDistance2, end at rest)
     const launchEndTime = script.wiggleDuration + script.compressDuration + script.holdDuration + script.launchDuration
-    schedulePostLaunchAnim(script.postLaunchObject1, launchEndTime + script.postLaunchDelay, "Object 1")
-    schedulePostLaunchAnim(script.postLaunchObject2, launchEndTime + script.postLaunchDelay + script.postLaunchStagger, "Object 2")
+    const sd = script.postLaunchSlideDuration
+    const s1 = script.postLaunchSlideDistance1
+    const s2 = script.postLaunchSlideDistance2
+    // All animations start at the same time (launchEndTime + postLaunchDelay).
+    // The stagger only delays the SLIDE tween — Object 2's animation plays from the start,
+    // off-screen during the stagger window, then the slide-in begins.
+    schedulePostLaunchAnim(script.postLaunchObject1, launchEndTime + script.postLaunchDelay, "Object 1", 0, s1, sd, postLaunchRestPos.obj1, 0)
+    schedulePostLaunchAnim(script.postLaunchObject1Sync, launchEndTime + script.postLaunchDelay, "Object 1 Sync", 0, s1, sd, postLaunchRestPos.obj1Sync, 0)
+    // Object 2 uses a special "world-space slide → attach to head" path if a head attach target is set.
+    if (script.postLaunchObject2HeadAttachTarget) {
+        scheduleObject2WithHeadAttach(launchEndTime + script.postLaunchDelay, s2, sd, script.postLaunchStagger)
+    } else {
+        schedulePostLaunchAnim(script.postLaunchObject2, launchEndTime + script.postLaunchDelay, "Object 2", s2, 0, sd, postLaunchRestPos.obj2, script.postLaunchStagger)
+    }
+    // Object 2 second animation: trigger a different layer on the same AnimationMixer
+    // after the first animation finishes.
+    const object2NextTime = script.postLaunchDelay + script.postLaunchObject2AnimDuration + script.postLaunchObject2NextExtraDelay
+    scheduleObject2NextAnim(launchEndTime + object2NextTime)
 
     // PHASE 4 — optional slide-out on a separate ScreenTransform target.
     // Reads the target's anchor center in onStart so the offset adds to its actual position
@@ -377,13 +421,14 @@ function fireCannon() {
     }
 }
 
-// Enables a SceneObject after delaySec seconds. Animation components on the SceneObject
-// (AnimationMixer, AnimationPlayer, etc.) auto-play when their parent is enabled.
-function schedulePostLaunchAnim(so, delaySec, label) {
+// Enables a SceneObject after delaySec seconds and animates its X position from
+// (rest + slideStart) to (rest + slideEnd) over slideDuration.
+// `restPos` is the SceneObject's editor position captured BEFORE it was disabled — using
+// the live position after re-enable can be wrong if the AnimationMixer moves it on activation.
+function schedulePostLaunchAnim(so, delaySec, label, slideStart, slideEnd, slideDuration, restPos, slideDelay) {
     if (!so) return
     if (delaySec <= 0) {
-        so.enabled = true
-        print("Post-launch " + label + ": enabled immediately")
+        enableAndSlide(so, label, slideStart, slideEnd, slideDuration, restPos, slideDelay)
         return
     }
     new global.CustomTween({
@@ -392,9 +437,172 @@ function schedulePostLaunchAnim(so, delaySec, label) {
         delay: 0,
         easing: global.Easings.Linear,
         onUpdate: () => {},
+        onComplete: () => { enableAndSlide(so, label, slideStart, slideEnd, slideDuration, restPos, slideDelay) }
+    }).start()
+}
+
+function enableAndSlide(so, label, slideStart, slideEnd, slideDuration, restPos, slideDelay) {
+    const tr = so.getTransform()
+    const basePos = restPos || tr.getLocalPosition()
+
+    // Snap to slide-start offset and enable the SceneObject — animation starts now
+    tr.setLocalPosition(new vec3(basePos.x + slideStart, basePos.y, basePos.z))
+    so.enabled = true
+    print("Post-launch " + label + ": enabled at offset " + slideStart.toFixed(2) +
+          ", slide " + slideStart.toFixed(2) + " → " + slideEnd.toFixed(2) +
+          " starts in " + (slideDelay || 0).toFixed(2) + "s, duration " + slideDuration + "s")
+
+    if (slideDuration <= 0 || Math.abs(slideEnd - slideStart) < 0.001) return
+
+    const easing = (Math.abs(slideEnd) < Math.abs(slideStart)) ? global.Easings.CubicOut : global.Easings.CubicIn
+
+    new global.CustomTween({
+        name: "slideX_" + label,
+        duration: slideDuration,
+        delay: slideDelay || 0,  // animation has already started, just delay the slide tween
+        easing: easing,
+        onUpdate: (t) => {
+            const x = basePos.x + slideStart + t * (slideEnd - slideStart)
+            tr.setLocalPosition(new vec3(x, basePos.y, basePos.z))
+        }
+    }).start()
+}
+
+// Schedules a switch from Object 2's first animation clip to a second clip on the same
+// AnimationPlayer. Resolves clip names from indices into the player's clips array.
+function scheduleObject2NextAnim(absoluteDelay) {
+    const player = script.postLaunchObject2Player
+    if (!player) return
+    const nextIdx = script.postLaunchObject2NextClipIndex
+    const firstIdx = script.postLaunchObject2FirstClipIndex
+
+    new global.CustomTween({
+        name: "obj2_nextAnim",
+        duration: absoluteDelay > 0 ? absoluteDelay : 0.001,
+        delay: 0,
+        easing: global.Easings.Linear,
+        onUpdate: () => {},
         onComplete: () => {
-            so.enabled = true
-            print("Post-launch " + label + ": enabled at +" + delaySec.toFixed(2) + "s")
+            if (firstIdx >= 0) stopClipAtIndex(player, firstIdx, "stop first")
+            playClipAtIndex(player, nextIdx, "start second")
+        }
+    }).start()
+}
+
+function playClipAtIndex(player, index, label) {
+    if (!player || index < 0) return false
+    try {
+        if (!player.clips || index >= player.clips.length) {
+            print("Object 2 anim " + label + ": ! clip index " + index + " out of range (player has " + (player.clips ? player.clips.length : 0) + " clips)")
+            return false
+        }
+        const clipName = player.clips[index].name
+        if (typeof player.playClip === "function") {
+            player.playClip(clipName)
+            print("Object 2 anim " + label + ": playClip(\"" + clipName + "\") OK")
+            return true
+        }
+        // Fallback: try playClipAtIndex if exposed
+        if (typeof player.playClipAtIndex === "function") {
+            player.playClipAtIndex(index)
+            print("Object 2 anim " + label + ": playClipAtIndex(" + index + ") OK")
+            return true
+        }
+        print("Object 2 anim " + label + ": ! no playClip() method on AnimationPlayer")
+    } catch (e) {
+        print("Object 2 anim " + label + ": threw " + e)
+    }
+    return false
+}
+
+function stopClipAtIndex(player, index, label) {
+    if (!player || index < 0) return false
+    try {
+        if (!player.clips || index >= player.clips.length) return false
+        const clipName = player.clips[index].name
+        if (typeof player.stopClip === "function") {
+            player.stopClip(clipName)
+            print("Object 2 anim " + label + ": stopClip(\"" + clipName + "\") OK")
+            return true
+        }
+        if (typeof player.pauseClip === "function") {
+            player.pauseClip(clipName)
+            print("Object 2 anim " + label + ": pauseClip(\"" + clipName + "\") OK")
+            return true
+        }
+    } catch (e) {
+        print("Object 2 anim " + label + ": threw " + e)
+    }
+    return false
+}
+
+// Converts a local position (in attachTarget's space) to a world position.
+// "What world position would Object 2 have if it were a child of attachTarget at localPos?"
+function localToWorld(attachTarget, localPos) {
+    const parentWorldPos = attachTarget.getTransform().getWorldPosition()
+    const parentWorldRot = attachTarget.getTransform().getWorldRotation()
+    const rotated = parentWorldRot.multiplyVec3(localPos)
+    return new vec3(parentWorldPos.x + rotated.x, parentWorldPos.y + rotated.y, parentWorldPos.z + rotated.z)
+}
+
+// Backward-compat alias used elsewhere in this script
+function computeAttachRestWorld(attachTarget, localOffset) {
+    return localToWorld(attachTarget, localOffset || new vec3(0, 0, 0))
+}
+
+// Special path for Object 2: keep it parented under its head-tracked parent the whole time,
+// but during the slide we OVERRIDE its world position each frame — that visually decouples it
+// from the head. At the end we set local position to (0,0,0) so it locks onto the head naturally.
+// No setParent() risk, no "object disappears" problems.
+function scheduleObject2WithHeadAttach(animStartDelay, slideOffsetX, slideDuration, slideDelay) {
+    const obj = script.postLaunchObject2
+    const attachTarget = script.postLaunchObject2HeadAttachTarget
+    if (!obj || !attachTarget) return
+
+    new global.CustomTween({
+        name: "obj2_animDelay",
+        duration: animStartDelay > 0 ? animStartDelay : 0.001,
+        delay: 0,
+        easing: global.Easings.Linear,
+        onUpdate: () => {},
+        onComplete: () => {
+            obj.enabled = true
+            // Force the first clip to play (and stop the second if it was auto-playing).
+            const player = script.postLaunchObject2Player
+            if (player) {
+                stopClipAtIndex(player, script.postLaunchObject2NextClipIndex, "stop next on init")
+                playClipAtIndex(player, script.postLaunchObject2FirstClipIndex, "start first")
+            }
+            const lockOffset = script.postLaunchObject2HeadAttachOffset || new vec3(0, 0, 0)
+            // Slide is interpolated in HEAD-LOCAL space:
+            //   t=0 → local pos (lockOffset.x + slideOffsetX, lockOffset.y, lockOffset.z)
+            //   t=1 → local pos (lockOffset.x,                lockOffset.y, lockOffset.z)
+            // This keeps the slide direction aligned with the head's orientation, regardless
+            // of how the head is rotated or how far the lockOffset moves the rest position.
+            const startLocal = new vec3(lockOffset.x + slideOffsetX, lockOffset.y, lockOffset.z)
+            const endLocal = new vec3(lockOffset.x, lockOffset.y, lockOffset.z)
+
+            // Snap to start position in world space
+            obj.getTransform().setWorldPosition(localToWorld(attachTarget, startLocal))
+            print("Object 2: enabled, slide start local=(" + startLocal.x.toFixed(1) + "," +
+                  startLocal.y.toFixed(1) + "," + startLocal.z.toFixed(1) + ")")
+
+            new global.CustomTween({
+                name: "obj2_slideAndAttach",
+                duration: slideDuration,
+                delay: slideDelay || 0,
+                easing: global.Easings.CubicOut,
+                onUpdate: (t) => {
+                    const lx = startLocal.x + t * (endLocal.x - startLocal.x)
+                    const ly = startLocal.y + t * (endLocal.y - startLocal.y)
+                    const lz = startLocal.z + t * (endLocal.z - startLocal.z)
+                    obj.getTransform().setWorldPosition(localToWorld(attachTarget, new vec3(lx, ly, lz)))
+                },
+                onComplete: () => {
+                    obj.getTransform().setLocalPosition(lockOffset)
+                    print("Object 2: locked onto head at lockOffset")
+                }
+            }).start()
         }
     }).start()
 }
@@ -447,9 +655,9 @@ function shootProjectiles(delaySec) {
         const dirX = Math.sin(angle)
         const dirY = Math.cos(angle)
 
-        // Per-prefab scale and distance variation
-        const scaleVar = 1 + (Math.random() - 0.5) * 2 * script.projectileScaleVariation
-        const finalScale = script.projectileEndScale * scaleVar
+        // Random scale in the [minScale, maxScale] range
+        const finalScale = script.projectileMinScale + Math.random() * (script.projectileMaxScale - script.projectileMinScale)
+        // Per-prefab distance variation (existing behavior)
         const distVar = 1 + (Math.random() - 0.5) * 2 * script.projectileDistanceVariation
         const finalDistance = script.projectileShootDistance * distVar
 

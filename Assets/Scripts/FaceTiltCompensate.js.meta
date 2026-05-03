@@ -1,0 +1,52 @@
+- !<AssetImportMetadata/600e5050-d7a5-47c3-9fc5-2f3f67f5c3a7>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> a9722951-dbf4-4c92-bfea-fa527ec844f1
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> a9722951-dbf4-4c92-bfea-fa527ec844f1
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> a0a26ca7-4a4d-4a07-83f1-d0de8046846a
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/a0a26ca7-4a4d-4a07-83f1-d0de8046846a>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: b5625604-0c44-4226-ac3a-2fa8b64c1dde
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    faceReference: false
+    pitchOffsetY: false
+    pitchRotateX: false
+    silhouetteButterfly: false
+    yawOffsetX: false
+    yawRotateY: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - silhouetteButterfly: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      faceReference: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      pitchOffsetY: !<float> 0.000000
+      pitchRotateX: !<float> 0.000000
+      yawOffsetX: !<float> 0.000000
+      yawRotateY: !<float> 0.000000
+  ScriptTypes:
+    -
+      {}

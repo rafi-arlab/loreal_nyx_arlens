@@ -19,7 +19,7 @@
     []
   Name: Butterfly 2 Parent
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 380.761139, y: 128.431519, z: 327.934113}
     Rotation: {x: 69.162178, y: 72.266792, z: 146.836319}
@@ -34,7 +34,7 @@
     []
   Name: Retopo_Curve.001
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 381.045868, y: 128.559097, z: 326.196808}
     Rotation: {x: 69.162140, y: 72.266808, z: 146.836304}
@@ -49,7 +49,7 @@
     []
   Name: Object 0
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -65,7 +65,7 @@
     []
   Name: topwing2_L
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: -0.000000, y: 0.650125, z: -0.000000}
     Rotation: {x: 14.107493, y: -0.000012, z: -17.864487}
@@ -80,7 +80,7 @@
     []
   Name: Botwing1_L
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: -0.215360, y: 0.663100, z: 0.000000}
     Rotation: {x: 30.829771, y: -36.173187, z: 129.691376}
@@ -95,7 +95,7 @@
     []
   Name: Bone
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -113,7 +113,7 @@
     []
   Name: Bone
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -131,7 +131,7 @@
     []
   Name: Armature.001
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 0.057913, y: -0.910060, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -146,7 +146,7 @@
     []
   Name: Butterfly2
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -163,7 +163,7 @@
     []
   Name: topwing1_L
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: -0.215360, y: 0.663100, z: 0.000000}
     Rotation: {x: 47.535954, y: 12.990306, z: 78.375351}
@@ -178,7 +178,7 @@
     []
   Name: Armature
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: 0.057915, y: -0.910059, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -193,7 +193,7 @@
     []
   Name: Butterfly 1 Parent
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: -86.827942, y: 28.968027, z: 523.967957}
     Rotation: {x: -41.039452, y: -52.368767, z: -6.262101}
@@ -208,7 +208,7 @@
     []
   Name: Botwing2_R
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: -0.000000, y: 0.590426, z: 0.000000}
     Rotation: {x: 13.359769, y: 0.000000, z: -12.239719}
@@ -257,13 +257,13 @@
       Disabled: false
       BlendMode: Default
       ScaleMode: Multiply
-      PlaybackMode: Loop
+      PlaybackMode: Single
 - !<SceneObject/78f2be8f-4b49-4c5a-79cc-6a71ba10334b>
   PrefabRemaps:
     []
   Name: Botwing1_R
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 0.215360, y: 0.663100, z: 0.000000}
     Rotation: {x: 30.829767, y: 36.173176, z: -129.691376}
@@ -278,7 +278,7 @@
     []
   Name: topwing2_R
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.650125, z: -0.000000}
     Rotation: {x: 14.107495, y: 0.000010, z: 17.864483}
@@ -293,7 +293,7 @@
     []
   Name: topwing1_R
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 0.215360, y: 0.663100, z: 0.000000}
     Rotation: {x: 47.535954, y: -12.990305, z: -78.375336}
@@ -308,7 +308,7 @@
     []
   Name: Botwing2_L
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: -0.000000, y: 0.590426, z: 0.000000}
     Rotation: {x: 13.359776, y: -0.000000, z: 12.239723}
@@ -323,7 +323,7 @@
     []
   Name: Botwing2_R
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: -0.000000, y: 0.590426, z: 0.000000}
     Rotation: {x: 13.359769, y: 0.000000, z: -12.239719}
@@ -338,7 +338,7 @@
     []
   Name: topwing1_R
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: 0.215360, y: 0.663100, z: 0.000000}
     Rotation: {x: 47.535954, y: -12.990305, z: -78.375336}
@@ -353,7 +353,7 @@
     []
   Name: topwing2_R
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.650125, z: -0.000000}
     Rotation: {x: 14.107495, y: 0.000010, z: 17.864483}
@@ -368,7 +368,7 @@
     []
   Name: topwing2_L
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: -0.000000, y: 0.650125, z: -0.000000}
     Rotation: {x: 14.107493, y: -0.000012, z: -17.864487}
@@ -424,7 +424,7 @@
     []
   Name: Retopo_Curve
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: -47.954628, y: 98.339859, z: 512.622620}
     Rotation: {x: -50.820923, y: -52.281162, z: -5.991176}
@@ -439,7 +439,7 @@
     []
   Name: Botwing1_L
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: -0.215360, y: 0.663100, z: 0.000000}
     Rotation: {x: 30.829777, y: -36.173187, z: 129.691376}
@@ -473,7 +473,7 @@
     []
   Name: Botwing2_L
   Enabled: true
-  Layers: 1
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.590426, z: 0.000000}
     Rotation: {x: 13.359773, y: -0.000000, z: 12.239718}
@@ -487,8 +487,8 @@
   PrefabRemaps:
     []
   Name: Butterfly1
-  Enabled: true
-  Layers: 1
+  Enabled: false
+  Layers: 256
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: 0.000000, z: 0.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
@@ -505,7 +505,7 @@
     []
   Name: Botwing1_R
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: 0.215360, y: 0.663100, z: 0.000000}
     Rotation: {x: 30.829767, y: 36.173176, z: -129.691376}
@@ -525,7 +525,7 @@
     []
   Name: topwing1_L
   Enabled: true
-  Layers: 1
+  Layers: 32
   LocalTransform: !<TransformEntity>
     Position: {x: -0.215360, y: 0.663100, z: 0.000000}
     Rotation: {x: 47.535954, y: 12.990306, z: 78.375351}
@@ -548,7 +548,7 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Materials:
-    - !<reference> 10c208f1-dd77-41a4-a952-564fcff45f4b
+    - !<reference> 3219555b-93f3-4083-8982-a174740d8545
   Mesh: !<reference> 194b337d-0b0e-45a9-9ae1-2cc399d26062
   Skin: !<reference> 6ac38ae3-6e41-4f2f-416a-1e3292c99951
   BlendShapesEnabled: true

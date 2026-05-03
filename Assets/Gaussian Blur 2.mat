@@ -1,8 +1,8 @@
-- !<Material/698e53b7-5ef0-495c-ba93-2095e74ad016>
+- !<Material/470d9667-d2a9-4bfc-8e5a-18943f94881b>
   PackagePath: ""
   PassesInfo:
-    - !<own> 95a2ae81-f489-4511-8e95-f5cb864c3542
-- !<PassInfo/95a2ae81-f489-4511-8e95-f5cb864c3542>
+    - !<own> 663e0e70-e9d5-4b31-8578-addf6dcc3f06
+- !<PassInfo/663e0e70-e9d5-4b31-8578-addf6dcc3f06>
   CachedProperties:
     []
   DepthWrite: false
@@ -46,4 +46,4 @@
         0: {x: 1.000000, y: 0.000000, z: 0.000000}
         1: {x: 0.000000, y: 1.000000, z: 0.000000}
         2: {x: 0.000000, y: 0.000000, z: 1.000000}
-  Pass: !<reference> 3ef7db74-513b-4208-ac24-3fe2a7730554
+  Pass: !<reference> a452f52f-330f-4c5b-88b2-b6ac3db1ab4e

@@ -1,0 +1,68 @@
+- !<AssetImportMetadata/f5196636-e169-450f-8e27-b4da4de6da46>
+  ImportedAssetIds:
+    JavaScriptAsset: !<reference> f2b6b5f8-635f-4f8f-88f2-07422307cade
+  ImporterName: JavaScriptAssetImporter
+  PrimaryAsset: !<reference> f2b6b5f8-635f-4f8f-88f2-07422307cade
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    JavaScriptAsset: !<own> 7efff034-fd54-45e7-85f8-257a50b49564
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<ScriptAssetData/7efff034-fd54-45e7-85f8-257a50b49564>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 10f35878-4eed-4362-89be-ecfe25557d00
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    baseScale: false
+    camera: false
+    enableYOffset: false
+    faceReference: false
+    maxScale: false
+    minScale: false
+    referenceDistance: false
+    scaleSensitivity: false
+    silhouetteButterfly: false
+    smoothing: false
+    yOffsetClose: false
+    yOffsetCloseDistance: false
+    yOffsetFar: false
+    yOffsetFarDistance: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - silhouetteButterfly: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      faceReference: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      camera: !<reference.Camera> 00000000-0000-0000-0000-000000000000
+      referenceDistance: !<float> 50.000000
+      baseScale: !<float> 1.000000
+      scaleSensitivity: !<float> 1.000000
+      minScale: 0.300000
+      maxScale: !<float> 3.000000
+      smoothing: 0.200000
+      enableYOffset: false
+      yOffsetCloseDistance: !<float> 30.000000
+      yOffsetFarDistance: !<float> 100.000000
+      yOffsetClose: !<float> -2.000000
+      yOffsetFar: !<float> 2.000000
+  ScriptTypes:
+    -
+      {}

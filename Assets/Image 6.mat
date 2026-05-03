@@ -1,8 +1,8 @@
-- !<Material/49554c92-8b50-4fe4-9acb-6da83cda2d87>
+- !<Material/d8f27b13-0421-486a-8e67-73b65c9144f8>
   PackagePath: ""
   PassesInfo:
-    - !<own> 93be4503-ffb8-48f5-9520-4018eda59cfa
-- !<PassInfo/93be4503-ffb8-48f5-9520-4018eda59cfa>
+    - !<own> 62e11f25-6931-4987-8ea9-7f0419d50fbd
+- !<PassInfo/62e11f25-6931-4987-8ea9-7f0419d50fbd>
   CachedProperties:
     - Port_Default_N369:
         typeIdx: 5
@@ -33,11 +33,11 @@
       value: 0
     baseColor:
       typeIdx: 5
-      value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.000000}
+      value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
     baseTex:
       typeIdx: 9
       value:
-        id: ed9f405b-8941-4fbf-8c71-8e87d7f8fda3
+        id: 66ed3bb7-35d6-497e-a37c-0c4b0c3154ca
         sampler:
           filteringMode: Trilinear
           wrapModeU: ClampToEdge

@@ -54,19 +54,30 @@
     parkOffsetY: false
     postLaunchDelay: false
     postLaunchObject1: false
+    postLaunchObject1Sync: false
     postLaunchObject2: false
+    postLaunchObject2AnimDuration: false
+    postLaunchObject2FirstClipIndex: false
+    postLaunchObject2HeadAttachOffset: false
+    postLaunchObject2HeadAttachTarget: false
+    postLaunchObject2NextClipIndex: false
+    postLaunchObject2NextExtraDelay: false
+    postLaunchObject2Player: false
+    postLaunchSlideDistance1: false
+    postLaunchSlideDistance2: false
+    postLaunchSlideDuration: false
     postLaunchStagger: false
     product: false
     projectileCount: false
     projectileDistanceVariation: false
-    projectileEndScale: false
     projectileFadeDelay: false
     projectileFadeDuration: false
+    projectileMaxScale: false
     projectileMinAngle: false
+    projectileMinScale: false
     projectileOffsetX: false
     projectileOffsetY: false
     projectilePrefab: false
-    projectileScaleVariation: false
     projectileShootDistance: false
     projectileShootDuration: false
     projectileSpawnParent: false
@@ -130,10 +141,10 @@
       projectileShootDistance: 0.500000
       projectileDistanceVariation: 0.400000
       projectileShootDuration: 0.350000
-      projectileEndScale: !<float> 1.000000
+      projectileMinScale: 0.700000
+      projectileMaxScale: 1.300000
       projectileFadeDelay: 0.200000
       projectileFadeDuration: 0.500000
-      projectileScaleVariation: 0.300000
       projectileSpawnStagger: 0.030000
       slideTarget: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
       parkOffsetX: !<float> 0.000000
@@ -145,8 +156,19 @@
       helperFadeInDuration: 0.500000
       postLaunchObject1: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       postLaunchObject2: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      postLaunchObject1Sync: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       postLaunchDelay: 0.050000
       postLaunchStagger: 0.150000
+      postLaunchSlideDistance1: !<float> 1.000000
+      postLaunchSlideDistance2: !<float> 1.000000
+      postLaunchSlideDuration: 0.800000
+      postLaunchObject2HeadAttachTarget: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      postLaunchObject2HeadAttachOffset: !<Vec3> {x: 0.000000, y: 0.000000, z: 70.000000}
+      postLaunchObject2Player: !<reference.AnimationPlayer> 00000000-0000-0000-0000-000000000000
+      postLaunchObject2NextClipIndex: 1
+      postLaunchObject2FirstClipIndex: 0
+      postLaunchObject2AnimDuration: !<float> 2.000000
+      postLaunchObject2NextExtraDelay: !<float> 0.000000
       blurMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       blurPropertyName: blurAmount
       blurAmount: 0.500000

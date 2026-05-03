@@ -1,8 +1,8 @@
-- !<AssetImportMetadata/e8e58d64-4de3-44c4-b315-8bbc681b7685>
+- !<AssetImportMetadata/46a568d4-463f-460b-a662-5a3c03708029>
   ImportedAssetIds:
-    ShaderGraph: !<reference> 3ef7db74-513b-4208-ac24-3fe2a7730554
+    ShaderGraph: !<reference> a452f52f-330f-4c5b-88b2-b6ac3db1ab4e
   ImporterName: ShaderGraphPassImporter
-  PrimaryAsset: !<reference> 3ef7db74-513b-4208-ac24-3fe2a7730554
+  PrimaryAsset: !<reference> a452f52f-330f-4c5b-88b2-b6ac3db1ab4e
   PackageType: NotAPackage
   LegacyPackagePolicy: ~
   ExtraData:

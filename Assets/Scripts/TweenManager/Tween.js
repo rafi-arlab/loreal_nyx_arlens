@@ -1044,7 +1044,7 @@ TWEEN.Easing = {
         }
         else
         {
-            debugPrint("WARNING: Step amount has not been set!", true);
+            debugprint("WARNING: Step amount has not been set!", true);
         }
     },
 
