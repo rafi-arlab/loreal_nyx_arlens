@@ -1,7 +1,7 @@
 CollapsedEntities:
   type: stringset
   value:
-    size: 213
+    size: 223
     values:
       - ""
       - 26 Undetectable Shades Stickers.png
@@ -11,25 +11,16 @@ CollapsedEntities:
       - Envmaps/Echopark_DEFAULT.hdr
       - Envmaps/Echopark_DEFAULT.hdr/Diffuse
       - Envmaps/Echopark_DEFAULT.hdr/Specular
-      - Face Mask.mat
-      - FaceMask.png
-      - FaceMaskOpacity.jpg
-      - Facial Features Segmentation.lsc
+      - FaceMask.png-autosave.kra
       - Facial Features Segmentation.lsc/Device Camera Texture.deviceCameraTexture
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Materials
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Materials/FaceMat.mat
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Materials/FaceMat.ss_graph
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Other Resources
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Other Resources/Face Crop Texture 1.faceCropTexture
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Other Resources/Face Crop Texture 2.faceCropTexture
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Other Resources/LENSCORE_SEGMENTATION_FACEPARSING.remoteMLAsset
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Scripts
       - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Scripts/DestructionHelper.js
-      - Facial Features Segmentation.lsc/Facial Features Segmentation.lsc/Scripts/Facial Features Segmentation.js
       - Gaussian Blur 2.mat
       - Gaussian Blur 3.mat
       - Gaussian Blur 4.mat
+      - Gaussian Blur 5.mat
+      - Gaussian Blur 6.mat
+      - Gaussian Blur 7.mat
+      - Gaussian Blur 8.mat
       - Gaussian Blur.mat
       - Head.mesh
       - Hints
@@ -37,12 +28,14 @@ CollapsedEntities:
       - Hints/Hint_Tap_No_Dot.lensanim/Hint_Tap_No_Dot
       - Hints/Hint_Tap_No_Dot.lensanim/LPD_87_Hint_TAP_out_v01.png
       - Hints/hint_tap_animation.mat
+      - Image 10.mat
       - Image 11.mat
       - Image 12.mat
       - Image 13.mat
       - Image 14.mat
       - Image 15.mat
       - Image 16.mat
+      - Image 17.mat
       - Image 18.mat
       - Image 19.mat
       - Image 2.mat
@@ -141,6 +134,7 @@ CollapsedEntities:
       - PBR 6.mat
       - Passes
       - Passes/flat.ss_graph
+      - Passes/flat_mixopacity.ss_graph
       - Refraction Material.lspkg
       - Refraction Material.lspkg/Refraction.mat
       - Refraction Material.lspkg/Refraction.ss_graph
@@ -151,8 +145,7 @@ CollapsedEntities:
       - Render Targets/Live Only 3D Render Target.renderTarget
       - Render Targets/Main Render Target.renderTarget
       - Render Targets/Retouch Render Target.renderTarget
-      - Scripts/FaceScaleSync.js
-      - Scripts/FaceTiltCompensate.js
+      - Scene.scene
       - Scripts/FlickerImages.js
       - Scripts/HintAnimator.js
       - Scripts/IntroToLoopAnimation.js
@@ -173,17 +166,29 @@ CollapsedEntities:
       - Scripts/main.js
       - Segmentation Texture.segmentationTexture
       - Simple Emitter.vfxgraph
+      - Zoom Blur.mat
+      - butterflies.lspkg
       - butterflies.lspkg/Base.png
       - butterflies.lspkg/Butterfly 2.mat
+      - butterflies.lspkg/Butterfly 3.mat
       - butterflies.lspkg/Butterfly.mat
+      - butterflies.lspkg/Butterfly1
+      - butterflies.lspkg/Butterfly1/Animations
+      - butterflies.lspkg/Butterfly1/Animations/Scene.animationAsset
       - butterflies.lspkg/Butterfly1/Meshes
       - butterflies.lspkg/Butterfly1/Meshes/Retopo_Curve.mesh
+      - butterflies.lspkg/Butterfly2
+      - butterflies.lspkg/Butterfly2/Animations
+      - butterflies.lspkg/Butterfly2/Animations/Scene.animationAsset
       - butterflies.lspkg/Butterfly2/Meshes
       - butterflies.lspkg/Butterfly2/Meshes/Retopo_Curve.001.mesh
       - butterflies.lspkg/Normal.png
       - butterflies.lspkg/Object 0.prefab
+      - butterflies.lspkg/Unlit.mat
       - butterflies.lspkg/uber_pbr.ss_graph
+      - butterflies.lspkg/unlit.ss_graph
       - butterfly.renderTarget
+      - butterflyfoundation.renderTarget
       - butterflyopacity.renderTarget
       - compressed
       - compressed/Animation
@@ -211,9 +216,14 @@ CollapsedEntities:
       - drop.prefab
       - eyes.renderTarget
       - gauss_blur.ss_graph
+      - gradient.png
+      - gradient.png~
+      - gradient2.png
+      - gradient2.png~
       - occluder.ss_graph
       - pbr 2.ss_graph
       - product.renderTarget
       - userwbg.renderTarget
       - w.png
+      - zoom_blur.ss_graph
   options: 4

@@ -65,7 +65,8 @@
     postLaunchObject2Player: false
     postLaunchSlideDistance1: false
     postLaunchSlideDistance2: false
-    postLaunchSlideDuration: false
+    postLaunchSlideDuration1: false
+    postLaunchSlideDuration2: false
     postLaunchStagger: false
     product: false
     projectileCount: false
@@ -91,6 +92,12 @@
     tapTarget: false
     texts: false
     textsSlideOutDelay: false
+    trailBlurDelay: false
+    trailBlurFadeDuration: false
+    trailBlurMaterial: false
+    trailBlurProperty: false
+    trailFadeColorProperty: false
+    trailFadeMaterial: false
     wiggleAmplitude: false
     wiggleCycles: false
     wiggleDuration: false
@@ -161,7 +168,8 @@
       postLaunchStagger: 0.150000
       postLaunchSlideDistance1: !<float> 1.000000
       postLaunchSlideDistance2: !<float> 1.000000
-      postLaunchSlideDuration: 0.800000
+      postLaunchSlideDuration1: 0.800000
+      postLaunchSlideDuration2: 0.800000
       postLaunchObject2HeadAttachTarget: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       postLaunchObject2HeadAttachOffset: !<Vec3> {x: 0.000000, y: 0.000000, z: 70.000000}
       postLaunchObject2Player: !<reference.AnimationPlayer> 00000000-0000-0000-0000-000000000000
@@ -172,6 +180,12 @@
       blurMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       blurPropertyName: blurAmount
       blurAmount: 0.500000
+      trailBlurMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      trailBlurProperty: blurFactor
+      trailFadeMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      trailFadeColorProperty: baseColor
+      trailBlurDelay: 0.100000
+      trailBlurFadeDuration: 0.500000
   ScriptTypes:
     -
       {}

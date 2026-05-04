@@ -116,11 +116,11 @@
       value: 0
     Tweak_N8:
       typeIdx: 1
-      value: 1.500000
+      value: 0.900000
     background:
       typeIdx: 9
       value:
-        id: f6813892-2b4d-4363-8f23-8de0fc360adb
+        id: 4bd17791-36f5-44e5-a8cf-07ed753c1545
         sampler:
           filteringMode: Trilinear
           wrapModeU: MirroredRepeat
@@ -149,8 +149,8 @@
       value: 0.000000
     intensity:
       typeIdx: 1
-      value: 0.000000
+      value: 0.110000
     thickness:
       typeIdx: 1
-      value: 0.000000
+      value: 1.000000
   Pass: !<reference> df48bc19-1acd-4759-ae62-c00394269c70

@@ -30,6 +30,9 @@
     camera: false
     enableYOffset: false
     faceReference: false
+    lockYPosition: false
+    lockYTarget: false
+    lockedYValue: false
     maxScale: false
     minScale: false
     referenceDistance: false
@@ -40,6 +43,7 @@
     yOffsetCloseDistance: false
     yOffsetFar: false
     yOffsetFarDistance: false
+    yOffsetTarget: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -58,7 +62,11 @@
       minScale: 0.300000
       maxScale: !<float> 3.000000
       smoothing: 0.200000
+      lockYPosition: false
+      lockYTarget: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      lockedYValue: !<float> 0.000000
       enableYOffset: false
+      yOffsetTarget: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       yOffsetCloseDistance: !<float> 30.000000
       yOffsetFarDistance: !<float> 100.000000
       yOffsetClose: !<float> -2.000000

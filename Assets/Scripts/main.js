@@ -72,7 +72,8 @@
 //@input float postLaunchStagger = 0.15 {"label":"Stagger Between Objects"}
 //@input float postLaunchSlideDistance1 = 1.0 {"label":"Object 1 Slide-Off Distance (X)", "hint":"How far Object 1 (and its sync) slide in +X over the slide duration"}
 //@input float postLaunchSlideDistance2 = 1.0 {"label":"Object 2 Slide-In Distance (X)", "hint":"How far +X Object 2 starts off, slides back to its rest position"}
-//@input float postLaunchSlideDuration = 0.8 {"label":"Slide Duration"}
+//@input float postLaunchSlideDuration1 = 0.8 {"label":"Object 1 Slide Duration", "hint":"How long Object 1 (and its sync) take to slide off"}
+//@input float postLaunchSlideDuration2 = 0.8 {"label":"Object 2 Slide Duration", "hint":"How long Object 2 takes to slide in"}
 //@input SceneObject postLaunchObject2HeadAttachTarget {"label":"Object 2 Head Attach Target", "hint":"Head-tracked SceneObject Object 2 will snap to at the end of its slide-in. Leave empty to keep Object 2 in its original parent."}
 //@input vec3 postLaunchObject2HeadAttachOffset = {0, 0, 70} {"label":"Object 2 Head Attach Offset", "hint":"Local position relative to the attach target. Use Z=70+ to place it in front of the head, away from the face."}
 
@@ -89,6 +90,15 @@
 //@input Asset.Material blurMaterial {"label":"Blur Material", "hint":"Material with a 0-1 blur factor property"}
 //@input string blurPropertyName = "blurAmount" {"label":"Blur Property Name", "showIf":"blurMaterial"}
 //@input float blurAmount = 1.0 {"label":"Peak Blur (0-1)", "widget":"slider", "min":0, "max":3, "step":0.01, "showIf":"blurMaterial"}
+
+//@ui {"widget":"separator"}
+//@ui {"widget":"label", "label":"Trail Blur Fade (after butterfly shoots out)"}
+//@input Asset.Material trailBlurMaterial {"label":"Trail Blur Material"}
+//@input string trailBlurProperty = "blurFactor" {"label":"Blur Property Name"}
+//@input Asset.Material trailFadeMaterial {"label":"Trail Fade Material", "hint":"Optional second material — its baseColor alpha fades to 0 at the same time as the blur"}
+//@input string trailFadeColorProperty = "baseColor" {"label":"Color Property Name", "hint":"Property holding the vec4 color whose alpha is faded"}
+//@input float trailBlurDelay = 0.1 {"label":"Delay After Launch", "hint":"Seconds after the bottle launches before the blur starts fading to 0"}
+//@input float trailBlurFadeDuration = 0.5 {"label":"Fade Duration", "hint":"How long the blur takes to reach 0"}
 
 const rad = script.rotationDeg * Math.PI / 180
 const dx = script.slideDistance * Math.cos(rad)
@@ -371,24 +381,66 @@ function fireCannon() {
     //   Object 1 + sync: slide OFF (start at rest, end at +slideDistance1)
     //   Object 2:       slide IN (start at +slideDistance2, end at rest)
     const launchEndTime = script.wiggleDuration + script.compressDuration + script.holdDuration + script.launchDuration
-    const sd = script.postLaunchSlideDuration
+    const sd1 = script.postLaunchSlideDuration1
+    const sd2 = script.postLaunchSlideDuration2
     const s1 = script.postLaunchSlideDistance1
     const s2 = script.postLaunchSlideDistance2
     // All animations start at the same time (launchEndTime + postLaunchDelay).
     // The stagger only delays the SLIDE tween — Object 2's animation plays from the start,
     // off-screen during the stagger window, then the slide-in begins.
-    schedulePostLaunchAnim(script.postLaunchObject1, launchEndTime + script.postLaunchDelay, "Object 1", 0, s1, sd, postLaunchRestPos.obj1, 0)
-    schedulePostLaunchAnim(script.postLaunchObject1Sync, launchEndTime + script.postLaunchDelay, "Object 1 Sync", 0, s1, sd, postLaunchRestPos.obj1Sync, 0)
+    schedulePostLaunchAnim(script.postLaunchObject1, launchEndTime + script.postLaunchDelay, "Object 1", 0, s1, sd1, postLaunchRestPos.obj1, 0)
+    schedulePostLaunchAnim(script.postLaunchObject1Sync, launchEndTime + script.postLaunchDelay, "Object 1 Sync", 0, s1, sd1, postLaunchRestPos.obj1Sync, 0)
     // Object 2 uses a special "world-space slide → attach to head" path if a head attach target is set.
     if (script.postLaunchObject2HeadAttachTarget) {
-        scheduleObject2WithHeadAttach(launchEndTime + script.postLaunchDelay, s2, sd, script.postLaunchStagger)
+        scheduleObject2WithHeadAttach(launchEndTime + script.postLaunchDelay, s2, sd2, script.postLaunchStagger)
     } else {
-        schedulePostLaunchAnim(script.postLaunchObject2, launchEndTime + script.postLaunchDelay, "Object 2", s2, 0, sd, postLaunchRestPos.obj2, script.postLaunchStagger)
+        schedulePostLaunchAnim(script.postLaunchObject2, launchEndTime + script.postLaunchDelay, "Object 2", s2, 0, sd2, postLaunchRestPos.obj2, script.postLaunchStagger)
     }
     // Object 2 second animation: trigger a different layer on the same AnimationMixer
     // after the first animation finishes.
     const object2NextTime = script.postLaunchDelay + script.postLaunchObject2AnimDuration + script.postLaunchObject2NextExtraDelay
     scheduleObject2NextAnim(launchEndTime + object2NextTime)
+
+    // Trail blur fade — fades the trail blur material's property to 0 starting at launch + delay.
+    // If a second material is provided, fades its color alpha to 0 in parallel.
+    const launchStartTime = script.wiggleDuration + script.compressDuration + script.holdDuration
+    const trailFadeStart = launchStartTime + script.trailBlurDelay
+
+    if (script.trailBlurMaterial && script.trailBlurProperty) {
+        const startValue = script.trailBlurMaterial.mainPass[script.trailBlurProperty]
+        new global.CustomTween({
+            name: "trailBlurFade",
+            duration: script.trailBlurFadeDuration,
+            delay: trailFadeStart,
+            easing: global.Easings.CubicOut,
+            onUpdate: (t) => {
+                script.trailBlurMaterial.mainPass[script.trailBlurProperty] = startValue * (1 - t)
+            },
+            onComplete: () => {
+                script.trailBlurMaterial.mainPass[script.trailBlurProperty] = 0
+            }
+        }).start()
+    }
+
+    if (script.trailFadeMaterial && script.trailFadeColorProperty) {
+        const startColor = script.trailFadeMaterial.mainPass[script.trailFadeColorProperty]
+        const r = startColor ? startColor.r : 1
+        const g = startColor ? startColor.g : 1
+        const b = startColor ? startColor.b : 1
+        const startA = startColor ? startColor.a : 1
+        new global.CustomTween({
+            name: "trailMatFade",
+            duration: script.trailBlurFadeDuration,
+            delay: trailFadeStart,
+            easing: global.Easings.CubicOut,
+            onUpdate: (t) => {
+                script.trailFadeMaterial.mainPass[script.trailFadeColorProperty] = new vec4(r, g, b, startA * (1 - t))
+            },
+            onComplete: () => {
+                script.trailFadeMaterial.mainPass[script.trailFadeColorProperty] = new vec4(r, g, b, 0)
+            }
+        }).start()
+    }
 
     // PHASE 4 — optional slide-out on a separate ScreenTransform target.
     // Reads the target's anchor center in onStart so the offset adds to its actual position
@@ -567,22 +619,15 @@ function scheduleObject2WithHeadAttach(animStartDelay, slideOffsetX, slideDurati
         onUpdate: () => {},
         onComplete: () => {
             obj.enabled = true
-            // Force the first clip to play (and stop the second if it was auto-playing).
             const player = script.postLaunchObject2Player
             if (player) {
                 stopClipAtIndex(player, script.postLaunchObject2NextClipIndex, "stop next on init")
                 playClipAtIndex(player, script.postLaunchObject2FirstClipIndex, "start first")
             }
             const lockOffset = script.postLaunchObject2HeadAttachOffset || new vec3(0, 0, 0)
-            // Slide is interpolated in HEAD-LOCAL space:
-            //   t=0 → local pos (lockOffset.x + slideOffsetX, lockOffset.y, lockOffset.z)
-            //   t=1 → local pos (lockOffset.x,                lockOffset.y, lockOffset.z)
-            // This keeps the slide direction aligned with the head's orientation, regardless
-            // of how the head is rotated or how far the lockOffset moves the rest position.
             const startLocal = new vec3(lockOffset.x + slideOffsetX, lockOffset.y, lockOffset.z)
             const endLocal = new vec3(lockOffset.x, lockOffset.y, lockOffset.z)
 
-            // Snap to start position in world space
             obj.getTransform().setWorldPosition(localToWorld(attachTarget, startLocal))
             print("Object 2: enabled, slide start local=(" + startLocal.x.toFixed(1) + "," +
                   startLocal.y.toFixed(1) + "," + startLocal.z.toFixed(1) + ")")
